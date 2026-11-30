@@ -15,6 +15,7 @@ const menuItems = [
 	{ name: 'Soluções', href: '/#solucoes' },
 	{ name: 'Projetos', href: '/#portfolio' },
 	{ name: 'Como trabalhamos', href: '/#como-trabalhamos' },
+	{ name: 'Certificados', href: '/certificados' },
 	{ name: 'Vamos conversar', href: '/#contato' },
 ]
 

@@ -30,6 +30,12 @@ export function Footer() {
 					aria-label="Links institucionais"
 					className="flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs text-brand-steel"
 				>
+					<Link
+						href="/certificados"
+						className="hover:text-foreground transition-colors"
+					>
+						Certificados
+					</Link>
 					<Link href="/#portfolio" className="hover:text-foreground transition-colors">
 						Projetos
 					</Link>
