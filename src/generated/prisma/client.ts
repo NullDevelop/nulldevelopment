@@ -106,3 +106,23 @@ export type QuoteItem = Prisma.QuoteItemModel
  * 
  */
 export type Contract = Prisma.ContractModel
+/**
+ * Model Lead
+ * 
+ */
+export type Lead = Prisma.LeadModel
+/**
+ * Model LeadEvent
+ * 
+ */
+export type LeadEvent = Prisma.LeadEventModel
+/**
+ * Model LeadMessage
+ * 
+ */
+export type LeadMessage = Prisma.LeadMessageModel
+/**
+ * Model ImportBatch
+ * 
+ */
+export type ImportBatch = Prisma.ImportBatchModel

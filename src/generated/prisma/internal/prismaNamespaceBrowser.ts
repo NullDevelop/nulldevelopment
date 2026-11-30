@@ -63,7 +63,11 @@ export const ModelName = {
   CatalogCategory: 'CatalogCategory',
   CatalogItem: 'CatalogItem',
   QuoteItem: 'QuoteItem',
-  Contract: 'Contract'
+  Contract: 'Contract',
+  Lead: 'Lead',
+  LeadEvent: 'LeadEvent',
+  LeadMessage: 'LeadMessage',
+  ImportBatch: 'ImportBatch'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -311,12 +315,108 @@ export const ContractScalarFieldEnum = {
 export type ContractScalarFieldEnum = (typeof ContractScalarFieldEnum)[keyof typeof ContractScalarFieldEnum]
 
 
+export const LeadScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  placeId: 'placeId',
+  title: 'title',
+  category: 'category',
+  address: 'address',
+  street: 'street',
+  city: 'city',
+  state: 'state',
+  postal: 'postal',
+  phone: 'phone',
+  phoneDigits: 'phoneDigits',
+  website: 'website',
+  link: 'link',
+  thumb: 'thumb',
+  plusCode: 'plusCode',
+  owner: 'owner',
+  menu: 'menu',
+  orderLink: 'orderLink',
+  cid: 'cid',
+  tz: 'tz',
+  statusRaw: 'statusRaw',
+  rating: 'rating',
+  reviewCount: 'reviewCount',
+  lat: 'lat',
+  lng: 'lng',
+  dist: 'dist',
+  hours: 'hours',
+  about: 'about',
+  reviews: 'reviews',
+  status: 'status',
+  reason: 'reason',
+  note: 'note',
+  lastReply: 'lastReply',
+  lastReplyAt: 'lastReplyAt',
+  sentAt: 'sentAt',
+  lastContactAt: 'lastContactAt',
+  followUps: 'followUps',
+  offer: 'offer',
+  clientId: 'clientId',
+  importBatchId: 'importBatchId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LeadScalarFieldEnum = (typeof LeadScalarFieldEnum)[keyof typeof LeadScalarFieldEnum]
+
+
+export const LeadEventScalarFieldEnum = {
+  id: 'id',
+  leadId: 'leadId',
+  at: 'at',
+  status: 'status',
+  reason: 'reason',
+  via: 'via',
+  note: 'note'
+} as const
+
+export type LeadEventScalarFieldEnum = (typeof LeadEventScalarFieldEnum)[keyof typeof LeadEventScalarFieldEnum]
+
+
+export const LeadMessageScalarFieldEnum = {
+  id: 'id',
+  leadId: 'leadId',
+  key: 'key',
+  direction: 'direction',
+  text: 'text',
+  messageId: 'messageId',
+  at: 'at'
+} as const
+
+export type LeadMessageScalarFieldEnum = (typeof LeadMessageScalarFieldEnum)[keyof typeof LeadMessageScalarFieldEnum]
+
+
+export const ImportBatchScalarFieldEnum = {
+  id: 'id',
+  filename: 'filename',
+  total: 'total',
+  created: 'created',
+  updated: 'updated',
+  skipped: 'skipped',
+  createdAt: 'createdAt'
+} as const
+
+export type ImportBatchScalarFieldEnum = (typeof ImportBatchScalarFieldEnum)[keyof typeof ImportBatchScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -333,4 +433,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

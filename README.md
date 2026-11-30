@@ -38,6 +38,16 @@ pnpm dev
 
 `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`.
 
+### Prospecção de leads (opcional)
+
+A área `/dashboard/leads` centraliza o funil de prospecção: importação de CSV do scraper do Google Maps, follow-ups, métricas, conversas e envio por WhatsApp. Funciona sem chaves; a geração por IA e o envio pelo WhatsApp mostram um aviso de “não configurado” até você preencher:
+
+- **IA:** `AI_PROVIDER` (`groq` ou `claude`), `GROQ_API_KEY` + `GROQ_MODEL`, ou `ANTHROPIC_API_KEY` + `ANTHROPIC_MODEL`; opcionais `SELLER_NAME`, `MAX_CHARS`.
+- **WhatsApp (Evolution API):** `EVOLUTION_URL`, `EVOLUTION_APIKEY`, `EVOLUTION_INSTANCE` e `EVOLUTION_WEBHOOK_URL` (apontando para `/api/prospecting/evolution/webhook`).
+- **Proteção do número:** `SEND_DAILY_LIMIT`, `SEND_MIN_GAP_SEC`, `SEND_MAX_GAP_SEC`, `SEND_START_HOUR`, `SEND_END_HOUR`, `SEND_DAYS`, `SEND_TZ`.
+
+Veja todas em `.env.example`. A importação é manual: exporte o CSV pelo scraper e envie em **Prospecção → Importar CSV**.
+
 ### Upload de imagens
 
 Em desenvolvimento os arquivos são salvos em `public/uploads`. Na Vercel o sistema de arquivos é somente leitura, então é obrigatório configurar um [Blob store](https://vercel.com/docs/vercel-blob/server-upload):

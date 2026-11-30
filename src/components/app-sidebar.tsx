@@ -10,6 +10,7 @@ import {
 	LogOut,
 	Receipt,
 	Send,
+	Target,
 	Users,
 } from 'lucide-react'
 import Image from 'next/image'
@@ -39,6 +40,7 @@ const menuItems = [
 	{ title: 'Orçamentos', icon: Receipt, url: '/dashboard/budgets' },
 	{ title: 'Contratos', icon: FileSignature, url: '/dashboard/contracts' },
 	{ title: 'Mensagens', icon: Send, url: '/dashboard/messages' },
+	{ title: 'Prospecção', icon: Target, url: '/dashboard/leads' },
 ]
 
 export function AppSidebar() {

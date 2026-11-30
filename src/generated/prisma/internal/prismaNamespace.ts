@@ -409,7 +409,11 @@ export const ModelName = {
   CatalogCategory: 'CatalogCategory',
   CatalogItem: 'CatalogItem',
   QuoteItem: 'QuoteItem',
-  Contract: 'Contract'
+  Contract: 'Contract',
+  Lead: 'Lead',
+  LeadEvent: 'LeadEvent',
+  LeadMessage: 'LeadMessage',
+  ImportBatch: 'ImportBatch'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -425,7 +429,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "project" | "company" | "message" | "client" | "quote" | "catalogCategory" | "catalogItem" | "quoteItem" | "contract"
+    modelProps: "user" | "session" | "account" | "verification" | "project" | "company" | "message" | "client" | "quote" | "catalogCategory" | "catalogItem" | "quoteItem" | "contract" | "lead" | "leadEvent" | "leadMessage" | "importBatch"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1391,6 +1395,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Lead: {
+      payload: Prisma.$LeadPayload<ExtArgs>
+      fields: Prisma.LeadFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeadFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeadFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadPayload>
+        }
+        findFirst: {
+          args: Prisma.LeadFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeadFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadPayload>
+        }
+        findMany: {
+          args: Prisma.LeadFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadPayload>[]
+        }
+        create: {
+          args: Prisma.LeadCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadPayload>
+        }
+        createMany: {
+          args: Prisma.LeadCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeadCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadPayload>[]
+        }
+        delete: {
+          args: Prisma.LeadDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadPayload>
+        }
+        update: {
+          args: Prisma.LeadUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeadDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeadUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeadUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadPayload>[]
+        }
+        upsert: {
+          args: Prisma.LeadUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadPayload>
+        }
+        aggregate: {
+          args: Prisma.LeadAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLead>
+        }
+        groupBy: {
+          args: Prisma.LeadGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeadGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeadCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeadCountAggregateOutputType> | number
+        }
+      }
+    }
+    LeadEvent: {
+      payload: Prisma.$LeadEventPayload<ExtArgs>
+      fields: Prisma.LeadEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeadEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeadEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadEventPayload>
+        }
+        findFirst: {
+          args: Prisma.LeadEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeadEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadEventPayload>
+        }
+        findMany: {
+          args: Prisma.LeadEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadEventPayload>[]
+        }
+        create: {
+          args: Prisma.LeadEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadEventPayload>
+        }
+        createMany: {
+          args: Prisma.LeadEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeadEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadEventPayload>[]
+        }
+        delete: {
+          args: Prisma.LeadEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadEventPayload>
+        }
+        update: {
+          args: Prisma.LeadEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeadEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeadEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeadEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.LeadEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadEventPayload>
+        }
+        aggregate: {
+          args: Prisma.LeadEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeadEvent>
+        }
+        groupBy: {
+          args: Prisma.LeadEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeadEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeadEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeadEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    LeadMessage: {
+      payload: Prisma.$LeadMessagePayload<ExtArgs>
+      fields: Prisma.LeadMessageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeadMessageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadMessagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeadMessageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadMessagePayload>
+        }
+        findFirst: {
+          args: Prisma.LeadMessageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadMessagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeadMessageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadMessagePayload>
+        }
+        findMany: {
+          args: Prisma.LeadMessageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadMessagePayload>[]
+        }
+        create: {
+          args: Prisma.LeadMessageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadMessagePayload>
+        }
+        createMany: {
+          args: Prisma.LeadMessageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeadMessageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadMessagePayload>[]
+        }
+        delete: {
+          args: Prisma.LeadMessageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadMessagePayload>
+        }
+        update: {
+          args: Prisma.LeadMessageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadMessagePayload>
+        }
+        deleteMany: {
+          args: Prisma.LeadMessageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeadMessageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeadMessageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadMessagePayload>[]
+        }
+        upsert: {
+          args: Prisma.LeadMessageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadMessagePayload>
+        }
+        aggregate: {
+          args: Prisma.LeadMessageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeadMessage>
+        }
+        groupBy: {
+          args: Prisma.LeadMessageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeadMessageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeadMessageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeadMessageCountAggregateOutputType> | number
+        }
+      }
+    }
+    ImportBatch: {
+      payload: Prisma.$ImportBatchPayload<ExtArgs>
+      fields: Prisma.ImportBatchFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ImportBatchFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImportBatchPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ImportBatchFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImportBatchPayload>
+        }
+        findFirst: {
+          args: Prisma.ImportBatchFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImportBatchPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ImportBatchFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImportBatchPayload>
+        }
+        findMany: {
+          args: Prisma.ImportBatchFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImportBatchPayload>[]
+        }
+        create: {
+          args: Prisma.ImportBatchCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImportBatchPayload>
+        }
+        createMany: {
+          args: Prisma.ImportBatchCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ImportBatchCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImportBatchPayload>[]
+        }
+        delete: {
+          args: Prisma.ImportBatchDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImportBatchPayload>
+        }
+        update: {
+          args: Prisma.ImportBatchUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImportBatchPayload>
+        }
+        deleteMany: {
+          args: Prisma.ImportBatchDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ImportBatchUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ImportBatchUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImportBatchPayload>[]
+        }
+        upsert: {
+          args: Prisma.ImportBatchUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ImportBatchPayload>
+        }
+        aggregate: {
+          args: Prisma.ImportBatchAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateImportBatch>
+        }
+        groupBy: {
+          args: Prisma.ImportBatchGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ImportBatchGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ImportBatchCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ImportBatchCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1659,12 +1959,108 @@ export const ContractScalarFieldEnum = {
 export type ContractScalarFieldEnum = (typeof ContractScalarFieldEnum)[keyof typeof ContractScalarFieldEnum]
 
 
+export const LeadScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  placeId: 'placeId',
+  title: 'title',
+  category: 'category',
+  address: 'address',
+  street: 'street',
+  city: 'city',
+  state: 'state',
+  postal: 'postal',
+  phone: 'phone',
+  phoneDigits: 'phoneDigits',
+  website: 'website',
+  link: 'link',
+  thumb: 'thumb',
+  plusCode: 'plusCode',
+  owner: 'owner',
+  menu: 'menu',
+  orderLink: 'orderLink',
+  cid: 'cid',
+  tz: 'tz',
+  statusRaw: 'statusRaw',
+  rating: 'rating',
+  reviewCount: 'reviewCount',
+  lat: 'lat',
+  lng: 'lng',
+  dist: 'dist',
+  hours: 'hours',
+  about: 'about',
+  reviews: 'reviews',
+  status: 'status',
+  reason: 'reason',
+  note: 'note',
+  lastReply: 'lastReply',
+  lastReplyAt: 'lastReplyAt',
+  sentAt: 'sentAt',
+  lastContactAt: 'lastContactAt',
+  followUps: 'followUps',
+  offer: 'offer',
+  clientId: 'clientId',
+  importBatchId: 'importBatchId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LeadScalarFieldEnum = (typeof LeadScalarFieldEnum)[keyof typeof LeadScalarFieldEnum]
+
+
+export const LeadEventScalarFieldEnum = {
+  id: 'id',
+  leadId: 'leadId',
+  at: 'at',
+  status: 'status',
+  reason: 'reason',
+  via: 'via',
+  note: 'note'
+} as const
+
+export type LeadEventScalarFieldEnum = (typeof LeadEventScalarFieldEnum)[keyof typeof LeadEventScalarFieldEnum]
+
+
+export const LeadMessageScalarFieldEnum = {
+  id: 'id',
+  leadId: 'leadId',
+  key: 'key',
+  direction: 'direction',
+  text: 'text',
+  messageId: 'messageId',
+  at: 'at'
+} as const
+
+export type LeadMessageScalarFieldEnum = (typeof LeadMessageScalarFieldEnum)[keyof typeof LeadMessageScalarFieldEnum]
+
+
+export const ImportBatchScalarFieldEnum = {
+  id: 'id',
+  filename: 'filename',
+  total: 'total',
+  created: 'created',
+  updated: 'updated',
+  skipped: 'skipped',
+  createdAt: 'createdAt'
+} as const
+
+export type ImportBatchScalarFieldEnum = (typeof ImportBatchScalarFieldEnum)[keyof typeof ImportBatchScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1681,6 +2077,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1749,6 +2154,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 /**
@@ -1915,6 +2334,10 @@ export type GlobalOmitConfig = {
   catalogItem?: Prisma.CatalogItemOmit
   quoteItem?: Prisma.QuoteItemOmit
   contract?: Prisma.ContractOmit
+  lead?: Prisma.LeadOmit
+  leadEvent?: Prisma.LeadEventOmit
+  leadMessage?: Prisma.LeadMessageOmit
+  importBatch?: Prisma.ImportBatchOmit
 }
 
 /* Types for Logging */
