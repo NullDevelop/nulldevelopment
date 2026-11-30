@@ -1,5 +1,7 @@
 import { ArrowUpRight, CalendarDays, ChevronDown } from 'lucide-react'
 import Link from 'next/link'
+import { IssuerMark } from '@/components/issuer-mark'
+import { SkillIcon } from '@/components/skill-icon'
 import type { CertificateData } from '@/lib/certificates-data'
 
 interface CertificateCardProps {
@@ -17,12 +19,10 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
 			/>
 
 			<div className="flex items-start gap-4">
-				<span
-					aria-hidden="true"
-					className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[2px] border border-primary/25 bg-primary/[0.07] font-sentient text-base font-medium tracking-tight text-primary"
-				>
-					{certificate.initials}
-				</span>
+				<IssuerMark
+					issuer={certificate.issuer}
+					initials={certificate.initials}
+				/>
 				<div className="min-w-0 flex-1">
 					<p className="text-[11px] font-medium uppercase tracking-[0.18em] text-primary/80">
 						{certificate.issuer}
@@ -54,8 +54,9 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
 				{certificate.skills.slice(0, 3).map((skill) => (
 					<span
 						key={skill}
-						className="rounded-[2px] border border-white/[0.08] bg-white/[0.02] px-2 py-1 text-[11px] leading-tight text-brand-steel"
+						className="inline-flex items-center gap-1.5 rounded-[2px] border border-white/[0.08] bg-white/[0.02] px-2 py-1 text-[11px] leading-tight text-brand-steel"
 					>
+						<SkillIcon skill={skill} className="h-3 w-3" />
 						{skill}
 					</span>
 				))}
@@ -74,8 +75,12 @@ export function CertificateCard({ certificate }: CertificateCardProps) {
 						{certificate.skills.map((skill) => (
 							<li
 								key={skill}
-								className="text-[11px] leading-snug text-brand-steel"
+								className="flex items-start gap-2 text-[11px] leading-snug text-brand-steel"
 							>
+								<SkillIcon
+									skill={skill}
+									className="mt-0.5 h-3.5 w-3.5 shrink-0"
+								/>
 								{skill}
 							</li>
 						))}
