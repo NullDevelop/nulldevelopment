@@ -12,7 +12,10 @@ export async function GET(
 	const { token } = await params
 	const quote = await prisma.quote.findUnique({
 		where: { publicToken: token },
-		include: { items: { orderBy: { order: 'asc' } } },
+		include: {
+			items: { orderBy: { order: 'asc' } },
+			bonuses: { orderBy: { order: 'asc' } },
+		},
 	})
 
 	if (!quote) {
@@ -28,6 +31,7 @@ export async function GET(
 				status: quote.status,
 				clientName: quote.clientName,
 				clientEmail: quote.clientEmail,
+				clientPhone: quote.clientPhone,
 				hourlyRate: quote.hourlyRate,
 				discount: quote.discount,
 				urgencyFee: quote.urgencyFee,
@@ -47,6 +51,12 @@ export async function GET(
 					unitValue: item.unitValue,
 					monthlyFee: item.monthlyFee,
 					monthlyDuration: item.monthlyDuration,
+				})),
+				bonuses: quote.bonuses.map((bonus) => ({
+					name: bonus.name,
+					freeMonths: bonus.freeMonths,
+					renewalFee: bonus.renewalFee,
+					renewalCycle: bonus.renewalCycle,
 				})),
 			}}
 		/>,

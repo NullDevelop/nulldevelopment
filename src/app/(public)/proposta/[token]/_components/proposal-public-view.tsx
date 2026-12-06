@@ -14,6 +14,7 @@ import { Input } from '@/components/ui/input'
 import {
 	describePayment,
 	formatCurrency,
+	describeBonusRenewal,
 	formatDate,
 	quoteStatusLabels,
 } from '@/lib/billing-format'
@@ -30,6 +31,14 @@ interface ProposalItem {
 	monthlyDuration: number
 }
 
+interface ProposalBonus {
+	id: string
+	name: string
+	freeMonths: number
+	renewalFee: number
+	renewalCycle: string
+}
+
 interface ProposalData {
 	number: string
 	title: string
@@ -37,6 +46,7 @@ interface ProposalData {
 	status: string
 	clientName: string
 	clientEmail: string | null
+	clientPhone: string | null
 	hourlyRate: number
 	discount: number
 	urgencyFee: number
@@ -50,6 +60,7 @@ interface ProposalData {
 	signatureHash: string | null
 	approvedAt: string | null
 	items: ProposalItem[]
+	bonuses: ProposalBonus[]
 }
 
 export function ProposalPublicView({
@@ -121,6 +132,11 @@ export function ProposalPublicView({
 							<p className="text-sm text-foreground/50">
 								{quote.clientEmail ?? '—'}
 							</p>
+							{quote.clientPhone ? (
+								<p className="text-sm text-foreground/50">
+									{quote.clientPhone}
+								</p>
+							) : null}
 						</div>
 						<div>
 							<p className="font-mono text-[10px] uppercase tracking-widest text-foreground/40">
@@ -182,6 +198,36 @@ export function ProposalPublicView({
 							</table>
 						</div>
 					</div>
+
+					{quote.bonuses.length > 0 ? (
+						<div className="mt-8">
+							<h2 className="font-sentient text-xl font-semibold text-foreground">
+								Gratuidades incluídas
+							</h2>
+							<div className="mt-4 overflow-x-auto">
+								<table className="w-full min-w-[420px] text-left text-sm">
+									<thead>
+										<tr className="border-b border-white/10 font-mono text-[10px] uppercase tracking-widest text-foreground/40">
+											<th className="py-3 pr-4">Item</th>
+											<th className="py-3 text-right">Condição</th>
+										</tr>
+									</thead>
+									<tbody>
+										{quote.bonuses.map((bonus) => (
+											<tr key={bonus.id} className="border-b border-white/5">
+												<td className="py-4 pr-4 font-medium text-foreground">
+													{bonus.name}
+												</td>
+												<td className="py-4 text-right font-mono text-xs text-foreground/70">
+													{describeBonusRenewal(bonus)}
+												</td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
+						</div>
+					) : null}
 
 					<div className="mt-8 flex flex-col items-end gap-2 border-t border-white/10 pt-6">
 						{quote.discount > 0 || quote.urgencyFee > 0 ? (

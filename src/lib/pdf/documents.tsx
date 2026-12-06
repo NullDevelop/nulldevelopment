@@ -7,6 +7,7 @@ import {
 	View,
 } from '@react-pdf/renderer'
 import {
+	describeBonusRenewal,
 	describePayment,
 	formatCurrency,
 	formatDate,
@@ -207,6 +208,13 @@ export interface PdfQuoteItem {
 	monthlyDuration: number
 }
 
+export interface PdfQuoteBonus {
+	name: string
+	freeMonths: number
+	renewalFee: number
+	renewalCycle: string
+}
+
 export interface PdfQuote {
 	number: string
 	title: string
@@ -214,6 +222,7 @@ export interface PdfQuote {
 	status: string
 	clientName: string
 	clientEmail?: string | null
+	clientPhone?: string | null
 	hourlyRate: number
 	discount: number
 	urgencyFee: number
@@ -227,6 +236,7 @@ export interface PdfQuote {
 	signatureHash?: string | null
 	signedAt?: Date | string | null
 	items: PdfQuoteItem[]
+	bonuses?: PdfQuoteBonus[]
 }
 
 export interface PdfContract {
@@ -318,6 +328,9 @@ export function QuotePdf({ quote }: { quote: PdfQuote }) {
 						<Text style={styles.label}>Contratante</Text>
 						<Text style={styles.value}>{quote.clientName}</Text>
 						<Text style={styles.subValue}>{quote.clientEmail ?? '—'}</Text>
+						{quote.clientPhone ? (
+							<Text style={styles.subValue}>{quote.clientPhone}</Text>
+						) : null}
 					</View>
 					<View style={styles.block}>
 						<Text style={styles.label}>Valor da hora</Text>
@@ -363,6 +376,17 @@ export function QuotePdf({ quote }: { quote: PdfQuote }) {
 						) : null}
 					</View>
 				))}
+
+				{quote.bonuses && quote.bonuses.length > 0 ? (
+					<View style={styles.box}>
+						<Text style={styles.label}>Gratuidades incluídas</Text>
+						{quote.bonuses.map((bonus, index) => (
+							<Text key={`${bonus.name}-${index}`} style={styles.description}>
+								{bonus.name}: {describeBonusRenewal(bonus)}
+							</Text>
+						))}
+					</View>
+				) : null}
 
 				<View style={styles.summary}>
 					<View style={styles.summaryRow}>

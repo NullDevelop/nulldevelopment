@@ -3,7 +3,10 @@ import { prisma } from '@/lib/prisma'
 export async function getPublicProposal(token: string) {
 	const quote = await prisma.quote.findUnique({
 		where: { publicToken: token },
-		include: { items: { orderBy: { order: 'asc' } } },
+		include: {
+			items: { orderBy: { order: 'asc' } },
+			bonuses: { orderBy: { order: 'asc' } },
+		},
 	})
 
 	if (!quote) return null
@@ -17,6 +20,7 @@ export async function getPublicProposal(token: string) {
 			status: quote.status,
 			clientName: quote.clientName,
 			clientEmail: quote.clientEmail,
+			clientPhone: quote.clientPhone,
 			hourlyRate: quote.hourlyRate,
 			discount: quote.discount,
 			urgencyFee: quote.urgencyFee,
@@ -38,6 +42,13 @@ export async function getPublicProposal(token: string) {
 				monthlyFee: item.monthlyFee,
 				monthlyDuration: item.monthlyDuration,
 			})),
+				bonuses: quote.bonuses.map((bonus) => ({
+					id: bonus.id,
+					name: bonus.name,
+					freeMonths: bonus.freeMonths,
+					renewalFee: bonus.renewalFee,
+					renewalCycle: bonus.renewalCycle,
+				})),
 		},
 	}
 }

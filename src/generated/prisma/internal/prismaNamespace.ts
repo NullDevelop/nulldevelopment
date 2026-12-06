@@ -406,6 +406,7 @@ export const ModelName = {
   Message: 'Message',
   Client: 'Client',
   Quote: 'Quote',
+  QuoteBonus: 'QuoteBonus',
   CatalogCategory: 'CatalogCategory',
   CatalogItem: 'CatalogItem',
   QuoteItem: 'QuoteItem',
@@ -429,7 +430,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "project" | "company" | "message" | "client" | "quote" | "catalogCategory" | "catalogItem" | "quoteItem" | "contract" | "lead" | "leadEvent" | "leadMessage" | "importBatch"
+    modelProps: "user" | "session" | "account" | "verification" | "project" | "company" | "message" | "client" | "quote" | "quoteBonus" | "catalogCategory" | "catalogItem" | "quoteItem" | "contract" | "lead" | "leadEvent" | "leadMessage" | "importBatch"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1096,6 +1097,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.QuoteCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.QuoteCountAggregateOutputType> | number
+        }
+      }
+    }
+    QuoteBonus: {
+      payload: Prisma.$QuoteBonusPayload<ExtArgs>
+      fields: Prisma.QuoteBonusFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.QuoteBonusFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteBonusPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.QuoteBonusFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteBonusPayload>
+        }
+        findFirst: {
+          args: Prisma.QuoteBonusFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteBonusPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.QuoteBonusFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteBonusPayload>
+        }
+        findMany: {
+          args: Prisma.QuoteBonusFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteBonusPayload>[]
+        }
+        create: {
+          args: Prisma.QuoteBonusCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteBonusPayload>
+        }
+        createMany: {
+          args: Prisma.QuoteBonusCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.QuoteBonusCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteBonusPayload>[]
+        }
+        delete: {
+          args: Prisma.QuoteBonusDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteBonusPayload>
+        }
+        update: {
+          args: Prisma.QuoteBonusUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteBonusPayload>
+        }
+        deleteMany: {
+          args: Prisma.QuoteBonusDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.QuoteBonusUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.QuoteBonusUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteBonusPayload>[]
+        }
+        upsert: {
+          args: Prisma.QuoteBonusUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuoteBonusPayload>
+        }
+        aggregate: {
+          args: Prisma.QuoteBonusAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQuoteBonus>
+        }
+        groupBy: {
+          args: Prisma.QuoteBonusGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuoteBonusGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.QuoteBonusCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuoteBonusCountAggregateOutputType> | number
         }
       }
     }
@@ -1858,6 +1933,7 @@ export const QuoteScalarFieldEnum = {
   clientId: 'clientId',
   clientName: 'clientName',
   clientEmail: 'clientEmail',
+  clientPhone: 'clientPhone',
   hourlyRate: 'hourlyRate',
   discount: 'discount',
   urgencyFee: 'urgencyFee',
@@ -1878,6 +1954,21 @@ export const QuoteScalarFieldEnum = {
 } as const
 
 export type QuoteScalarFieldEnum = (typeof QuoteScalarFieldEnum)[keyof typeof QuoteScalarFieldEnum]
+
+
+export const QuoteBonusScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  freeMonths: 'freeMonths',
+  renewalFee: 'renewalFee',
+  renewalCycle: 'renewalCycle',
+  order: 'order',
+  quoteId: 'quoteId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type QuoteBonusScalarFieldEnum = (typeof QuoteBonusScalarFieldEnum)[keyof typeof QuoteBonusScalarFieldEnum]
 
 
 export const CatalogCategoryScalarFieldEnum = {
@@ -2330,6 +2421,7 @@ export type GlobalOmitConfig = {
   message?: Prisma.MessageOmit
   client?: Prisma.ClientOmit
   quote?: Prisma.QuoteOmit
+  quoteBonus?: Prisma.QuoteBonusOmit
   catalogCategory?: Prisma.CatalogCategoryOmit
   catalogItem?: Prisma.CatalogItemOmit
   quoteItem?: Prisma.QuoteItemOmit

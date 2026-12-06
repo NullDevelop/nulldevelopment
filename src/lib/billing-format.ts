@@ -98,3 +98,20 @@ export const contractStatusLabels: Record<string, string> = {
 	assinado: 'Assinado',
 	cancelado: 'Cancelado',
 }
+
+export const bonusCycleLabels: Record<string, string> = {
+	anual: 'ano',
+	mensal: 'mês',
+}
+
+export function describeBonusRenewal(bonus: {
+	freeMonths: number
+	renewalFee: number
+	renewalCycle: string
+}) {
+	const months = bonus.freeMonths
+	const period = months === 1 ? '1 mês' : `${months} meses`
+	if (bonus.renewalFee <= 0) return `Grátis por ${period}`
+	const cycle = bonusCycleLabels[bonus.renewalCycle] ?? 'ano'
+	return `Grátis por ${period}, depois ${formatCurrency(bonus.renewalFee)}/${cycle}`
+}

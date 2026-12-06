@@ -60,6 +60,7 @@ export const ModelName = {
   Message: 'Message',
   Client: 'Client',
   Quote: 'Quote',
+  QuoteBonus: 'QuoteBonus',
   CatalogCategory: 'CatalogCategory',
   CatalogItem: 'CatalogItem',
   QuoteItem: 'QuoteItem',
@@ -214,6 +215,7 @@ export const QuoteScalarFieldEnum = {
   clientId: 'clientId',
   clientName: 'clientName',
   clientEmail: 'clientEmail',
+  clientPhone: 'clientPhone',
   hourlyRate: 'hourlyRate',
   discount: 'discount',
   urgencyFee: 'urgencyFee',
@@ -234,6 +236,21 @@ export const QuoteScalarFieldEnum = {
 } as const
 
 export type QuoteScalarFieldEnum = (typeof QuoteScalarFieldEnum)[keyof typeof QuoteScalarFieldEnum]
+
+
+export const QuoteBonusScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  freeMonths: 'freeMonths',
+  renewalFee: 'renewalFee',
+  renewalCycle: 'renewalCycle',
+  order: 'order',
+  quoteId: 'quoteId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type QuoteBonusScalarFieldEnum = (typeof QuoteBonusScalarFieldEnum)[keyof typeof QuoteBonusScalarFieldEnum]
 
 
 export const CatalogCategoryScalarFieldEnum = {

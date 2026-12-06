@@ -57,6 +57,7 @@ export type QuoteMinAggregateOutputType = {
   clientId: string | null
   clientName: string | null
   clientEmail: string | null
+  clientPhone: string | null
   hourlyRate: number | null
   discount: number | null
   urgencyFee: number | null
@@ -85,6 +86,7 @@ export type QuoteMaxAggregateOutputType = {
   clientId: string | null
   clientName: string | null
   clientEmail: string | null
+  clientPhone: string | null
   hourlyRate: number | null
   discount: number | null
   urgencyFee: number | null
@@ -113,6 +115,7 @@ export type QuoteCountAggregateOutputType = {
   clientId: number
   clientName: number
   clientEmail: number
+  clientPhone: number
   hourlyRate: number
   discount: number
   urgencyFee: number
@@ -165,6 +168,7 @@ export type QuoteMinAggregateInputType = {
   clientId?: true
   clientName?: true
   clientEmail?: true
+  clientPhone?: true
   hourlyRate?: true
   discount?: true
   urgencyFee?: true
@@ -193,6 +197,7 @@ export type QuoteMaxAggregateInputType = {
   clientId?: true
   clientName?: true
   clientEmail?: true
+  clientPhone?: true
   hourlyRate?: true
   discount?: true
   urgencyFee?: true
@@ -221,6 +226,7 @@ export type QuoteCountAggregateInputType = {
   clientId?: true
   clientName?: true
   clientEmail?: true
+  clientPhone?: true
   hourlyRate?: true
   discount?: true
   urgencyFee?: true
@@ -336,6 +342,7 @@ export type QuoteGroupByOutputType = {
   clientId: string | null
   clientName: string
   clientEmail: string | null
+  clientPhone: string | null
   hourlyRate: number
   discount: number
   urgencyFee: number
@@ -387,6 +394,7 @@ export type QuoteWhereInput = {
   clientId?: Prisma.StringNullableFilter<"Quote"> | string | null
   clientName?: Prisma.StringFilter<"Quote"> | string
   clientEmail?: Prisma.StringNullableFilter<"Quote"> | string | null
+  clientPhone?: Prisma.StringNullableFilter<"Quote"> | string | null
   hourlyRate?: Prisma.FloatFilter<"Quote"> | number
   discount?: Prisma.FloatFilter<"Quote"> | number
   urgencyFee?: Prisma.FloatFilter<"Quote"> | number
@@ -406,6 +414,7 @@ export type QuoteWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Quote"> | Date | string
   client?: Prisma.XOR<Prisma.ClientNullableScalarRelationFilter, Prisma.ClientWhereInput> | null
   items?: Prisma.QuoteItemListRelationFilter
+  bonuses?: Prisma.QuoteBonusListRelationFilter
   contracts?: Prisma.ContractListRelationFilter
 }
 
@@ -418,6 +427,7 @@ export type QuoteOrderByWithRelationInput = {
   clientId?: Prisma.SortOrderInput | Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   hourlyRate?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   urgencyFee?: Prisma.SortOrder
@@ -437,6 +447,7 @@ export type QuoteOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   client?: Prisma.ClientOrderByWithRelationInput
   items?: Prisma.QuoteItemOrderByRelationAggregateInput
+  bonuses?: Prisma.QuoteBonusOrderByRelationAggregateInput
   contracts?: Prisma.ContractOrderByRelationAggregateInput
 }
 
@@ -453,6 +464,7 @@ export type QuoteWhereUniqueInput = Prisma.AtLeast<{
   clientId?: Prisma.StringNullableFilter<"Quote"> | string | null
   clientName?: Prisma.StringFilter<"Quote"> | string
   clientEmail?: Prisma.StringNullableFilter<"Quote"> | string | null
+  clientPhone?: Prisma.StringNullableFilter<"Quote"> | string | null
   hourlyRate?: Prisma.FloatFilter<"Quote"> | number
   discount?: Prisma.FloatFilter<"Quote"> | number
   urgencyFee?: Prisma.FloatFilter<"Quote"> | number
@@ -471,6 +483,7 @@ export type QuoteWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Quote"> | Date | string
   client?: Prisma.XOR<Prisma.ClientNullableScalarRelationFilter, Prisma.ClientWhereInput> | null
   items?: Prisma.QuoteItemListRelationFilter
+  bonuses?: Prisma.QuoteBonusListRelationFilter
   contracts?: Prisma.ContractListRelationFilter
 }, "id" | "number" | "publicToken">
 
@@ -483,6 +496,7 @@ export type QuoteOrderByWithAggregationInput = {
   clientId?: Prisma.SortOrderInput | Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   hourlyRate?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   urgencyFee?: Prisma.SortOrder
@@ -519,6 +533,7 @@ export type QuoteScalarWhereWithAggregatesInput = {
   clientId?: Prisma.StringNullableWithAggregatesFilter<"Quote"> | string | null
   clientName?: Prisma.StringWithAggregatesFilter<"Quote"> | string
   clientEmail?: Prisma.StringNullableWithAggregatesFilter<"Quote"> | string | null
+  clientPhone?: Prisma.StringNullableWithAggregatesFilter<"Quote"> | string | null
   hourlyRate?: Prisma.FloatWithAggregatesFilter<"Quote"> | number
   discount?: Prisma.FloatWithAggregatesFilter<"Quote"> | number
   urgencyFee?: Prisma.FloatWithAggregatesFilter<"Quote"> | number
@@ -546,6 +561,7 @@ export type QuoteCreateInput = {
   status?: string
   clientName: string
   clientEmail?: string | null
+  clientPhone?: string | null
   hourlyRate?: number
   discount?: number
   urgencyFee?: number
@@ -565,6 +581,7 @@ export type QuoteCreateInput = {
   updatedAt?: Date | string
   client?: Prisma.ClientCreateNestedOneWithoutQuotesInput
   items?: Prisma.QuoteItemCreateNestedManyWithoutQuoteInput
+  bonuses?: Prisma.QuoteBonusCreateNestedManyWithoutQuoteInput
   contracts?: Prisma.ContractCreateNestedManyWithoutQuoteInput
 }
 
@@ -577,6 +594,7 @@ export type QuoteUncheckedCreateInput = {
   clientId?: string | null
   clientName: string
   clientEmail?: string | null
+  clientPhone?: string | null
   hourlyRate?: number
   discount?: number
   urgencyFee?: number
@@ -595,6 +613,7 @@ export type QuoteUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.QuoteItemUncheckedCreateNestedManyWithoutQuoteInput
+  bonuses?: Prisma.QuoteBonusUncheckedCreateNestedManyWithoutQuoteInput
   contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutQuoteInput
 }
 
@@ -606,6 +625,7 @@ export type QuoteUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.FloatFieldUpdateOperationsInput | number
   urgencyFee?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -625,6 +645,7 @@ export type QuoteUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneWithoutQuotesNestedInput
   items?: Prisma.QuoteItemUpdateManyWithoutQuoteNestedInput
+  bonuses?: Prisma.QuoteBonusUpdateManyWithoutQuoteNestedInput
   contracts?: Prisma.ContractUpdateManyWithoutQuoteNestedInput
 }
 
@@ -637,6 +658,7 @@ export type QuoteUncheckedUpdateInput = {
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.FloatFieldUpdateOperationsInput | number
   urgencyFee?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -655,6 +677,7 @@ export type QuoteUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.QuoteItemUncheckedUpdateManyWithoutQuoteNestedInput
+  bonuses?: Prisma.QuoteBonusUncheckedUpdateManyWithoutQuoteNestedInput
   contracts?: Prisma.ContractUncheckedUpdateManyWithoutQuoteNestedInput
 }
 
@@ -667,6 +690,7 @@ export type QuoteCreateManyInput = {
   clientId?: string | null
   clientName: string
   clientEmail?: string | null
+  clientPhone?: string | null
   hourlyRate?: number
   discount?: number
   urgencyFee?: number
@@ -694,6 +718,7 @@ export type QuoteUpdateManyMutationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.FloatFieldUpdateOperationsInput | number
   urgencyFee?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -722,6 +747,7 @@ export type QuoteUncheckedUpdateManyInput = {
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.FloatFieldUpdateOperationsInput | number
   urgencyFee?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -760,6 +786,7 @@ export type QuoteCountOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientEmail?: Prisma.SortOrder
+  clientPhone?: Prisma.SortOrder
   hourlyRate?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   urgencyFee?: Prisma.SortOrder
@@ -799,6 +826,7 @@ export type QuoteMaxOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientEmail?: Prisma.SortOrder
+  clientPhone?: Prisma.SortOrder
   hourlyRate?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   urgencyFee?: Prisma.SortOrder
@@ -827,6 +855,7 @@ export type QuoteMinOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientEmail?: Prisma.SortOrder
+  clientPhone?: Prisma.SortOrder
   hourlyRate?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   urgencyFee?: Prisma.SortOrder
@@ -925,6 +954,20 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type QuoteCreateNestedOneWithoutBonusesInput = {
+  create?: Prisma.XOR<Prisma.QuoteCreateWithoutBonusesInput, Prisma.QuoteUncheckedCreateWithoutBonusesInput>
+  connectOrCreate?: Prisma.QuoteCreateOrConnectWithoutBonusesInput
+  connect?: Prisma.QuoteWhereUniqueInput
+}
+
+export type QuoteUpdateOneRequiredWithoutBonusesNestedInput = {
+  create?: Prisma.XOR<Prisma.QuoteCreateWithoutBonusesInput, Prisma.QuoteUncheckedCreateWithoutBonusesInput>
+  connectOrCreate?: Prisma.QuoteCreateOrConnectWithoutBonusesInput
+  upsert?: Prisma.QuoteUpsertWithoutBonusesInput
+  connect?: Prisma.QuoteWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.QuoteUpdateToOneWithWhereWithoutBonusesInput, Prisma.QuoteUpdateWithoutBonusesInput>, Prisma.QuoteUncheckedUpdateWithoutBonusesInput>
+}
+
 export type QuoteCreateNestedOneWithoutItemsInput = {
   create?: Prisma.XOR<Prisma.QuoteCreateWithoutItemsInput, Prisma.QuoteUncheckedCreateWithoutItemsInput>
   connectOrCreate?: Prisma.QuoteCreateOrConnectWithoutItemsInput
@@ -963,6 +1006,7 @@ export type QuoteCreateWithoutClientInput = {
   status?: string
   clientName: string
   clientEmail?: string | null
+  clientPhone?: string | null
   hourlyRate?: number
   discount?: number
   urgencyFee?: number
@@ -981,6 +1025,7 @@ export type QuoteCreateWithoutClientInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.QuoteItemCreateNestedManyWithoutQuoteInput
+  bonuses?: Prisma.QuoteBonusCreateNestedManyWithoutQuoteInput
   contracts?: Prisma.ContractCreateNestedManyWithoutQuoteInput
 }
 
@@ -992,6 +1037,7 @@ export type QuoteUncheckedCreateWithoutClientInput = {
   status?: string
   clientName: string
   clientEmail?: string | null
+  clientPhone?: string | null
   hourlyRate?: number
   discount?: number
   urgencyFee?: number
@@ -1010,6 +1056,7 @@ export type QuoteUncheckedCreateWithoutClientInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.QuoteItemUncheckedCreateNestedManyWithoutQuoteInput
+  bonuses?: Prisma.QuoteBonusUncheckedCreateNestedManyWithoutQuoteInput
   contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutQuoteInput
 }
 
@@ -1051,6 +1098,7 @@ export type QuoteScalarWhereInput = {
   clientId?: Prisma.StringNullableFilter<"Quote"> | string | null
   clientName?: Prisma.StringFilter<"Quote"> | string
   clientEmail?: Prisma.StringNullableFilter<"Quote"> | string | null
+  clientPhone?: Prisma.StringNullableFilter<"Quote"> | string | null
   hourlyRate?: Prisma.FloatFilter<"Quote"> | number
   discount?: Prisma.FloatFilter<"Quote"> | number
   urgencyFee?: Prisma.FloatFilter<"Quote"> | number
@@ -1070,7 +1118,7 @@ export type QuoteScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Quote"> | Date | string
 }
 
-export type QuoteCreateWithoutItemsInput = {
+export type QuoteCreateWithoutBonusesInput = {
   id?: string
   number: string
   title: string
@@ -1078,6 +1126,7 @@ export type QuoteCreateWithoutItemsInput = {
   status?: string
   clientName: string
   clientEmail?: string | null
+  clientPhone?: string | null
   hourlyRate?: number
   discount?: number
   urgencyFee?: number
@@ -1096,10 +1145,11 @@ export type QuoteCreateWithoutItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   client?: Prisma.ClientCreateNestedOneWithoutQuotesInput
+  items?: Prisma.QuoteItemCreateNestedManyWithoutQuoteInput
   contracts?: Prisma.ContractCreateNestedManyWithoutQuoteInput
 }
 
-export type QuoteUncheckedCreateWithoutItemsInput = {
+export type QuoteUncheckedCreateWithoutBonusesInput = {
   id?: string
   number: string
   title: string
@@ -1108,6 +1158,7 @@ export type QuoteUncheckedCreateWithoutItemsInput = {
   clientId?: string | null
   clientName: string
   clientEmail?: string | null
+  clientPhone?: string | null
   hourlyRate?: number
   discount?: number
   urgencyFee?: number
@@ -1125,6 +1176,147 @@ export type QuoteUncheckedCreateWithoutItemsInput = {
   publicToken?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  items?: Prisma.QuoteItemUncheckedCreateNestedManyWithoutQuoteInput
+  contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutQuoteInput
+}
+
+export type QuoteCreateOrConnectWithoutBonusesInput = {
+  where: Prisma.QuoteWhereUniqueInput
+  create: Prisma.XOR<Prisma.QuoteCreateWithoutBonusesInput, Prisma.QuoteUncheckedCreateWithoutBonusesInput>
+}
+
+export type QuoteUpsertWithoutBonusesInput = {
+  update: Prisma.XOR<Prisma.QuoteUpdateWithoutBonusesInput, Prisma.QuoteUncheckedUpdateWithoutBonusesInput>
+  create: Prisma.XOR<Prisma.QuoteCreateWithoutBonusesInput, Prisma.QuoteUncheckedCreateWithoutBonusesInput>
+  where?: Prisma.QuoteWhereInput
+}
+
+export type QuoteUpdateToOneWithWhereWithoutBonusesInput = {
+  where?: Prisma.QuoteWhereInput
+  data: Prisma.XOR<Prisma.QuoteUpdateWithoutBonusesInput, Prisma.QuoteUncheckedUpdateWithoutBonusesInput>
+}
+
+export type QuoteUpdateWithoutBonusesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  clientName?: Prisma.StringFieldUpdateOperationsInput | string
+  clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  discount?: Prisma.FloatFieldUpdateOperationsInput | number
+  urgencyFee?: Prisma.FloatFieldUpdateOperationsInput | number
+  entryAmount?: Prisma.FloatFieldUpdateOperationsInput | number
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  totalHours?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalValue?: Prisma.FloatFieldUpdateOperationsInput | number
+  monthlyTotal?: Prisma.FloatFieldUpdateOperationsInput | number
+  expirationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signatureHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicToken?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  client?: Prisma.ClientUpdateOneWithoutQuotesNestedInput
+  items?: Prisma.QuoteItemUpdateManyWithoutQuoteNestedInput
+  contracts?: Prisma.ContractUpdateManyWithoutQuoteNestedInput
+}
+
+export type QuoteUncheckedUpdateWithoutBonusesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientName?: Prisma.StringFieldUpdateOperationsInput | string
+  clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
+  discount?: Prisma.FloatFieldUpdateOperationsInput | number
+  urgencyFee?: Prisma.FloatFieldUpdateOperationsInput | number
+  entryAmount?: Prisma.FloatFieldUpdateOperationsInput | number
+  installments?: Prisma.IntFieldUpdateOperationsInput | number
+  totalHours?: Prisma.FloatFieldUpdateOperationsInput | number
+  totalValue?: Prisma.FloatFieldUpdateOperationsInput | number
+  monthlyTotal?: Prisma.FloatFieldUpdateOperationsInput | number
+  expirationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  signatureHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicToken?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.QuoteItemUncheckedUpdateManyWithoutQuoteNestedInput
+  contracts?: Prisma.ContractUncheckedUpdateManyWithoutQuoteNestedInput
+}
+
+export type QuoteCreateWithoutItemsInput = {
+  id?: string
+  number: string
+  title: string
+  description?: string | null
+  status?: string
+  clientName: string
+  clientEmail?: string | null
+  clientPhone?: string | null
+  hourlyRate?: number
+  discount?: number
+  urgencyFee?: number
+  entryAmount?: number
+  installments?: number
+  totalHours?: number
+  totalValue?: number
+  monthlyTotal?: number
+  expirationDate?: Date | string | null
+  sentAt?: Date | string | null
+  approvedAt?: Date | string | null
+  signedAt?: Date | string | null
+  signatureHash?: string | null
+  signerName?: string | null
+  publicToken?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  client?: Prisma.ClientCreateNestedOneWithoutQuotesInput
+  bonuses?: Prisma.QuoteBonusCreateNestedManyWithoutQuoteInput
+  contracts?: Prisma.ContractCreateNestedManyWithoutQuoteInput
+}
+
+export type QuoteUncheckedCreateWithoutItemsInput = {
+  id?: string
+  number: string
+  title: string
+  description?: string | null
+  status?: string
+  clientId?: string | null
+  clientName: string
+  clientEmail?: string | null
+  clientPhone?: string | null
+  hourlyRate?: number
+  discount?: number
+  urgencyFee?: number
+  entryAmount?: number
+  installments?: number
+  totalHours?: number
+  totalValue?: number
+  monthlyTotal?: number
+  expirationDate?: Date | string | null
+  sentAt?: Date | string | null
+  approvedAt?: Date | string | null
+  signedAt?: Date | string | null
+  signatureHash?: string | null
+  signerName?: string | null
+  publicToken?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bonuses?: Prisma.QuoteBonusUncheckedCreateNestedManyWithoutQuoteInput
   contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutQuoteInput
 }
 
@@ -1152,6 +1344,7 @@ export type QuoteUpdateWithoutItemsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.FloatFieldUpdateOperationsInput | number
   urgencyFee?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1170,6 +1363,7 @@ export type QuoteUpdateWithoutItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneWithoutQuotesNestedInput
+  bonuses?: Prisma.QuoteBonusUpdateManyWithoutQuoteNestedInput
   contracts?: Prisma.ContractUpdateManyWithoutQuoteNestedInput
 }
 
@@ -1182,6 +1376,7 @@ export type QuoteUncheckedUpdateWithoutItemsInput = {
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.FloatFieldUpdateOperationsInput | number
   urgencyFee?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1199,6 +1394,7 @@ export type QuoteUncheckedUpdateWithoutItemsInput = {
   publicToken?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bonuses?: Prisma.QuoteBonusUncheckedUpdateManyWithoutQuoteNestedInput
   contracts?: Prisma.ContractUncheckedUpdateManyWithoutQuoteNestedInput
 }
 
@@ -1210,6 +1406,7 @@ export type QuoteCreateWithoutContractsInput = {
   status?: string
   clientName: string
   clientEmail?: string | null
+  clientPhone?: string | null
   hourlyRate?: number
   discount?: number
   urgencyFee?: number
@@ -1229,6 +1426,7 @@ export type QuoteCreateWithoutContractsInput = {
   updatedAt?: Date | string
   client?: Prisma.ClientCreateNestedOneWithoutQuotesInput
   items?: Prisma.QuoteItemCreateNestedManyWithoutQuoteInput
+  bonuses?: Prisma.QuoteBonusCreateNestedManyWithoutQuoteInput
 }
 
 export type QuoteUncheckedCreateWithoutContractsInput = {
@@ -1240,6 +1438,7 @@ export type QuoteUncheckedCreateWithoutContractsInput = {
   clientId?: string | null
   clientName: string
   clientEmail?: string | null
+  clientPhone?: string | null
   hourlyRate?: number
   discount?: number
   urgencyFee?: number
@@ -1258,6 +1457,7 @@ export type QuoteUncheckedCreateWithoutContractsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.QuoteItemUncheckedCreateNestedManyWithoutQuoteInput
+  bonuses?: Prisma.QuoteBonusUncheckedCreateNestedManyWithoutQuoteInput
 }
 
 export type QuoteCreateOrConnectWithoutContractsInput = {
@@ -1284,6 +1484,7 @@ export type QuoteUpdateWithoutContractsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.FloatFieldUpdateOperationsInput | number
   urgencyFee?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1303,6 +1504,7 @@ export type QuoteUpdateWithoutContractsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneWithoutQuotesNestedInput
   items?: Prisma.QuoteItemUpdateManyWithoutQuoteNestedInput
+  bonuses?: Prisma.QuoteBonusUpdateManyWithoutQuoteNestedInput
 }
 
 export type QuoteUncheckedUpdateWithoutContractsInput = {
@@ -1314,6 +1516,7 @@ export type QuoteUncheckedUpdateWithoutContractsInput = {
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.FloatFieldUpdateOperationsInput | number
   urgencyFee?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1332,6 +1535,7 @@ export type QuoteUncheckedUpdateWithoutContractsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.QuoteItemUncheckedUpdateManyWithoutQuoteNestedInput
+  bonuses?: Prisma.QuoteBonusUncheckedUpdateManyWithoutQuoteNestedInput
 }
 
 export type QuoteCreateManyClientInput = {
@@ -1342,6 +1546,7 @@ export type QuoteCreateManyClientInput = {
   status?: string
   clientName: string
   clientEmail?: string | null
+  clientPhone?: string | null
   hourlyRate?: number
   discount?: number
   urgencyFee?: number
@@ -1369,6 +1574,7 @@ export type QuoteUpdateWithoutClientInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.FloatFieldUpdateOperationsInput | number
   urgencyFee?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1387,6 +1593,7 @@ export type QuoteUpdateWithoutClientInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.QuoteItemUpdateManyWithoutQuoteNestedInput
+  bonuses?: Prisma.QuoteBonusUpdateManyWithoutQuoteNestedInput
   contracts?: Prisma.ContractUpdateManyWithoutQuoteNestedInput
 }
 
@@ -1398,6 +1605,7 @@ export type QuoteUncheckedUpdateWithoutClientInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.FloatFieldUpdateOperationsInput | number
   urgencyFee?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1416,6 +1624,7 @@ export type QuoteUncheckedUpdateWithoutClientInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.QuoteItemUncheckedUpdateManyWithoutQuoteNestedInput
+  bonuses?: Prisma.QuoteBonusUncheckedUpdateManyWithoutQuoteNestedInput
   contracts?: Prisma.ContractUncheckedUpdateManyWithoutQuoteNestedInput
 }
 
@@ -1427,6 +1636,7 @@ export type QuoteUncheckedUpdateManyWithoutClientInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hourlyRate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.FloatFieldUpdateOperationsInput | number
   urgencyFee?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1453,11 +1663,13 @@ export type QuoteUncheckedUpdateManyWithoutClientInput = {
 
 export type QuoteCountOutputType = {
   items: number
+  bonuses: number
   contracts: number
 }
 
 export type QuoteCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | QuoteCountOutputTypeCountItemsArgs
+  bonuses?: boolean | QuoteCountOutputTypeCountBonusesArgs
   contracts?: boolean | QuoteCountOutputTypeCountContractsArgs
 }
 
@@ -1481,6 +1693,13 @@ export type QuoteCountOutputTypeCountItemsArgs<ExtArgs extends runtime.Types.Ext
 /**
  * QuoteCountOutputType without action
  */
+export type QuoteCountOutputTypeCountBonusesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QuoteBonusWhereInput
+}
+
+/**
+ * QuoteCountOutputType without action
+ */
 export type QuoteCountOutputTypeCountContractsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ContractWhereInput
 }
@@ -1495,6 +1714,7 @@ export type QuoteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   clientId?: boolean
   clientName?: boolean
   clientEmail?: boolean
+  clientPhone?: boolean
   hourlyRate?: boolean
   discount?: boolean
   urgencyFee?: boolean
@@ -1514,6 +1734,7 @@ export type QuoteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updatedAt?: boolean
   client?: boolean | Prisma.Quote$clientArgs<ExtArgs>
   items?: boolean | Prisma.Quote$itemsArgs<ExtArgs>
+  bonuses?: boolean | Prisma.Quote$bonusesArgs<ExtArgs>
   contracts?: boolean | Prisma.Quote$contractsArgs<ExtArgs>
   _count?: boolean | Prisma.QuoteCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["quote"]>
@@ -1527,6 +1748,7 @@ export type QuoteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   clientId?: boolean
   clientName?: boolean
   clientEmail?: boolean
+  clientPhone?: boolean
   hourlyRate?: boolean
   discount?: boolean
   urgencyFee?: boolean
@@ -1556,6 +1778,7 @@ export type QuoteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   clientId?: boolean
   clientName?: boolean
   clientEmail?: boolean
+  clientPhone?: boolean
   hourlyRate?: boolean
   discount?: boolean
   urgencyFee?: boolean
@@ -1585,6 +1808,7 @@ export type QuoteSelectScalar = {
   clientId?: boolean
   clientName?: boolean
   clientEmail?: boolean
+  clientPhone?: boolean
   hourlyRate?: boolean
   discount?: boolean
   urgencyFee?: boolean
@@ -1604,10 +1828,11 @@ export type QuoteSelectScalar = {
   updatedAt?: boolean
 }
 
-export type QuoteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "title" | "description" | "status" | "clientId" | "clientName" | "clientEmail" | "hourlyRate" | "discount" | "urgencyFee" | "entryAmount" | "installments" | "totalHours" | "totalValue" | "monthlyTotal" | "expirationDate" | "sentAt" | "approvedAt" | "signedAt" | "signatureHash" | "signerName" | "publicToken" | "createdAt" | "updatedAt", ExtArgs["result"]["quote"]>
+export type QuoteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "title" | "description" | "status" | "clientId" | "clientName" | "clientEmail" | "clientPhone" | "hourlyRate" | "discount" | "urgencyFee" | "entryAmount" | "installments" | "totalHours" | "totalValue" | "monthlyTotal" | "expirationDate" | "sentAt" | "approvedAt" | "signedAt" | "signatureHash" | "signerName" | "publicToken" | "createdAt" | "updatedAt", ExtArgs["result"]["quote"]>
 export type QuoteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.Quote$clientArgs<ExtArgs>
   items?: boolean | Prisma.Quote$itemsArgs<ExtArgs>
+  bonuses?: boolean | Prisma.Quote$bonusesArgs<ExtArgs>
   contracts?: boolean | Prisma.Quote$contractsArgs<ExtArgs>
   _count?: boolean | Prisma.QuoteCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1623,6 +1848,7 @@ export type $QuotePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     client: Prisma.$ClientPayload<ExtArgs> | null
     items: Prisma.$QuoteItemPayload<ExtArgs>[]
+    bonuses: Prisma.$QuoteBonusPayload<ExtArgs>[]
     contracts: Prisma.$ContractPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1634,6 +1860,7 @@ export type $QuotePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     clientId: string | null
     clientName: string
     clientEmail: string | null
+    clientPhone: string | null
     hourlyRate: number
     discount: number
     urgencyFee: number
@@ -2047,6 +2274,7 @@ export interface Prisma__QuoteClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   client<T extends Prisma.Quote$clientArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Quote$clientArgs<ExtArgs>>): Prisma.Prisma__ClientClient<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Quote$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Quote$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuoteItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bonuses<T extends Prisma.Quote$bonusesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Quote$bonusesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuoteBonusPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   contracts<T extends Prisma.Quote$contractsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Quote$contractsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContractPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2085,6 +2313,7 @@ export interface QuoteFieldRefs {
   readonly clientId: Prisma.FieldRef<"Quote", 'String'>
   readonly clientName: Prisma.FieldRef<"Quote", 'String'>
   readonly clientEmail: Prisma.FieldRef<"Quote", 'String'>
+  readonly clientPhone: Prisma.FieldRef<"Quote", 'String'>
   readonly hourlyRate: Prisma.FieldRef<"Quote", 'Float'>
   readonly discount: Prisma.FieldRef<"Quote", 'Float'>
   readonly urgencyFee: Prisma.FieldRef<"Quote", 'Float'>
@@ -2543,6 +2772,30 @@ export type Quote$itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.QuoteItemScalarFieldEnum | Prisma.QuoteItemScalarFieldEnum[]
+}
+
+/**
+ * Quote.bonuses
+ */
+export type Quote$bonusesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QuoteBonus
+   */
+  select?: Prisma.QuoteBonusSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QuoteBonus
+   */
+  omit?: Prisma.QuoteBonusOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuoteBonusInclude<ExtArgs> | null
+  where?: Prisma.QuoteBonusWhereInput
+  orderBy?: Prisma.QuoteBonusOrderByWithRelationInput | Prisma.QuoteBonusOrderByWithRelationInput[]
+  cursor?: Prisma.QuoteBonusWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QuoteBonusScalarFieldEnum | Prisma.QuoteBonusScalarFieldEnum[]
 }
 
 /**

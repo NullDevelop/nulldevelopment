@@ -15,12 +15,20 @@ const QuoteItemSchema = z.object({
 	monthlyDuration: z.coerce.number().int().min(1).optional(),
 })
 
+const QuoteBonusSchema = z.object({
+	name: z.string().min(1, 'Informe o nome da gratuidade'),
+	freeMonths: z.coerce.number().int().min(0),
+	renewalFee: z.coerce.number().min(0),
+	renewalCycle: z.enum(['anual', 'mensal']),
+})
+
 const QuoteSchema = z.object({
 	title: z.string().min(1, 'Informe o título do orçamento'),
 	description: z.string().optional(),
 	clientId: z.string().optional(),
 	clientName: z.string().min(1, 'Informe o cliente'),
 	clientEmail: z.string().optional(),
+	clientPhone: z.string().optional(),
 	hourlyRate: z.coerce.number().min(0),
 	discount: z.coerce.number().min(0).max(100).optional(),
 	urgencyFee: z.coerce.number().min(0).max(100).optional(),
@@ -28,6 +36,7 @@ const QuoteSchema = z.object({
 	installments: z.coerce.number().int().min(1).optional(),
 	expirationDate: z.string().optional(),
 	items: z.array(QuoteItemSchema).min(1, 'Adicione pelo menos um item'),
+	bonuses: z.array(QuoteBonusSchema).optional(),
 })
 
 export type QuoteInput = z.input<typeof QuoteSchema>
@@ -50,6 +59,7 @@ function normalize(input: QuoteInput) {
 		clientId: data.clientId || null,
 		clientName: data.clientName.trim(),
 		clientEmail: data.clientEmail?.trim() || null,
+		clientPhone: data.clientPhone?.trim() || null,
 		hourlyRate: data.hourlyRate,
 		discount: data.discount ?? 0,
 		urgencyFee: data.urgencyFee ?? 0,
@@ -64,6 +74,13 @@ function normalize(input: QuoteInput) {
 			hours: item.hours,
 			monthlyFee: item.monthlyFee ?? 0,
 			monthlyDuration: item.monthlyDuration ?? 12,
+			order: index,
+		})),
+		bonuses: (data.bonuses ?? []).map((bonus, index) => ({
+			name: bonus.name.trim(),
+			freeMonths: bonus.freeMonths,
+			renewalFee: bonus.renewalFee,
+			renewalCycle: bonus.renewalCycle,
 			order: index,
 		})),
 	}
@@ -123,6 +140,7 @@ export async function createQuote(input: QuoteInput) {
 			clientId: data.clientId,
 			clientName: data.clientName,
 			clientEmail: data.clientEmail,
+			clientPhone: data.clientPhone,
 			hourlyRate: data.hourlyRate,
 			discount: data.discount,
 			urgencyFee: data.urgencyFee,
@@ -143,6 +161,7 @@ export async function createQuote(input: QuoteInput) {
 					order: item.order,
 				})),
 			},
+			bonuses: { create: data.bonuses },
 		},
 	})
 
@@ -164,6 +183,7 @@ export async function updateQuote(id: string, input: QuoteInput) {
 			clientId: data.clientId,
 			clientName: data.clientName,
 			clientEmail: data.clientEmail,
+			clientPhone: data.clientPhone,
 			hourlyRate: data.hourlyRate,
 			discount: data.discount,
 			urgencyFee: data.urgencyFee,
@@ -185,6 +205,7 @@ export async function updateQuote(id: string, input: QuoteInput) {
 					order: item.order,
 				})),
 			},
+			bonuses: { deleteMany: {}, create: data.bonuses },
 		},
 	})
 

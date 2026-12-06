@@ -87,6 +87,11 @@ export type Client = Prisma.ClientModel
  */
 export type Quote = Prisma.QuoteModel
 /**
+ * Model QuoteBonus
+ * 
+ */
+export type QuoteBonus = Prisma.QuoteBonusModel
+/**
  * Model CatalogCategory
  * 
  */

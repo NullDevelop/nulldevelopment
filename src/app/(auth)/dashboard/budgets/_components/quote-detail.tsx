@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/select'
 import {
 	describePayment,
+	bonusCycleLabels,
 	formatCurrency,
 	formatDate,
 	quoteStatusLabels,
@@ -154,6 +155,9 @@ export function QuoteDetail({ quote }: { quote: QuoteDetailData }) {
 						<p className="font-mono text-xs text-foreground/50">
 							{quote.clientEmail ?? '—'}
 						</p>
+						<p className="font-mono text-xs text-foreground/50">
+							{quote.clientPhone ?? '—'}
+						</p>
 					</div>
 					<div>
 						<p className="font-mono text-[10px] uppercase tracking-widest text-foreground/40">
@@ -278,6 +282,47 @@ export function QuoteDetail({ quote }: { quote: QuoteDetailData }) {
 					</table>
 				</div>
 			</section>
+
+			{quote.bonuses.length > 0 ? (
+				<section className="rounded-[2px] border border-white/10 bg-card overflow-hidden">
+					<div className="px-6 py-4 border-b border-white/5">
+						<h2 className="font-mono text-xs uppercase tracking-widest text-primary">
+							Gratuidades e renovação
+						</h2>
+					</div>
+					<div className="overflow-x-auto">
+						<table className="w-full min-w-[560px]">
+							<thead>
+								<tr className="border-b border-white/5">
+									<th className="font-mono text-[10px] uppercase tracking-widest text-foreground/40 text-left px-6 py-3">Item</th>
+									<th className="font-mono text-[10px] uppercase tracking-widest text-foreground/40 text-left px-6 py-3">Grátis por</th>
+									<th className="font-mono text-[10px] uppercase tracking-widest text-foreground/40 text-left px-6 py-3">Depois</th>
+								</tr>
+							</thead>
+							<tbody>
+								{quote.bonuses.map((bonus) => (
+									<tr
+										key={bonus.id}
+										className="border-b border-white/5 last:border-0"
+									>
+										<td className="px-6 py-4 font-medium text-foreground">
+											{bonus.name}
+										</td>
+										<td className="px-6 py-4 font-mono text-xs text-foreground/60">
+											{bonus.freeMonths} mes(es)
+										</td>
+										<td className="px-6 py-4 font-mono text-xs text-foreground">
+											{bonus.renewalFee > 0
+												? `${formatCurrency(bonus.renewalFee)}/${bonusCycleLabels[bonus.renewalCycle] ?? 'ano'}`
+												: 'Sem cobrança'}
+										</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+				</section>
+			) : null}
 
 			<section className="rounded-[2px] border border-white/10 bg-card p-6 flex flex-col gap-5">
 				<div>

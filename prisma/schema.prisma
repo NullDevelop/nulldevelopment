@@ -143,7 +143,9 @@ model Quote {
   client         Client?     @relation(fields: [clientId], references: [id], onDelete: SetNull)
   clientName     String
   clientEmail    String?
+  clientPhone    String?
   items          QuoteItem[]
+  bonuses        QuoteBonus[]
   contracts      Contract[]
   hourlyRate     Float       @default(0)
   discount       Float       @default(0)
@@ -165,6 +167,22 @@ model Quote {
 
   @@index([clientId])
   @@map("quotes")
+}
+
+model QuoteBonus {
+  id           String   @id @default(uuid())
+  name         String
+  freeMonths   Int      @default(12)
+  renewalFee   Float    @default(0)
+  renewalCycle String   @default("anual")
+  order        Int      @default(0)
+  quoteId      String
+  quote        Quote    @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([quoteId])
+  @@map("quote_bonuses")
 }
 
 model CatalogCategory {

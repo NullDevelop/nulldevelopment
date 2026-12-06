@@ -25,6 +25,7 @@ export async function getQuoteById(id: string) {
 		where: { id },
 		include: {
 			items: { orderBy: { order: 'asc' } },
+			bonuses: { orderBy: { order: 'asc' } },
 			client: true,
 		},
 	})
@@ -39,6 +40,7 @@ export async function getQuoteById(id: string) {
 		status: quote.status,
 		clientName: quote.client?.name ?? quote.clientName,
 		clientEmail: quote.client?.email ?? quote.clientEmail,
+		clientPhone: quote.clientPhone ?? quote.client?.phone ?? null,
 		hourlyRate: quote.hourlyRate,
 		discount: quote.discount,
 		urgencyFee: quote.urgencyFee,
@@ -62,13 +64,23 @@ export async function getQuoteById(id: string) {
 			monthlyFee: item.monthlyFee,
 			monthlyDuration: item.monthlyDuration,
 		})),
+		bonuses: quote.bonuses.map((bonus) => ({
+			id: bonus.id,
+			name: bonus.name,
+			freeMonths: bonus.freeMonths,
+			renewalFee: bonus.renewalFee,
+			renewalCycle: bonus.renewalCycle,
+		})),
 	}
 }
 
 export async function getQuoteFormData(id: string) {
 	const quote = await prisma.quote.findUnique({
 		where: { id },
-		include: { items: { orderBy: { order: 'asc' } } },
+		include: {
+			items: { orderBy: { order: 'asc' } },
+			bonuses: { orderBy: { order: 'asc' } },
+		},
 	})
 
 	if (!quote) return null
@@ -80,6 +92,7 @@ export async function getQuoteFormData(id: string) {
 		clientId: quote.clientId,
 		clientName: quote.clientName,
 		clientEmail: quote.clientEmail,
+		clientPhone: quote.clientPhone,
 		hourlyRate: quote.hourlyRate,
 		discount: quote.discount,
 		urgencyFee: quote.urgencyFee,
@@ -93,6 +106,13 @@ export async function getQuoteFormData(id: string) {
 			hours: item.hours,
 			monthlyFee: item.monthlyFee,
 			monthlyDuration: item.monthlyDuration,
+		})),
+		bonuses: quote.bonuses.map((bonus) => ({
+			id: bonus.id,
+			name: bonus.name,
+			freeMonths: bonus.freeMonths,
+			renewalFee: bonus.renewalFee,
+			renewalCycle: bonus.renewalCycle,
 		})),
 	}
 }

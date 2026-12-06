@@ -4,7 +4,7 @@ import { prisma } from '@/lib/prisma'
 export async function getBudgetFormOptions() {
 	const [clients, catalogItems] = await Promise.all([
 		prisma.client.findMany({
-			select: { id: true, name: true, email: true },
+			select: { id: true, name: true, email: true, phone: true },
 			orderBy: { name: 'asc' },
 		}),
 		prisma.catalogItem.findMany({
@@ -18,6 +18,7 @@ export async function getBudgetFormOptions() {
 			id: client.id,
 			name: client.name,
 			email: client.email,
+			phone: client.phone,
 		})),
 		catalogItems: catalogItems.map((item) => ({
 			id: item.id,

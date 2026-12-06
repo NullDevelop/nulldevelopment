@@ -5,6 +5,7 @@ import {
 	ChevronDown,
 	Copy,
 	FileText,
+	Gift,
 	Info,
 	Library,
 	Loader2,
@@ -43,6 +44,7 @@ import { Textarea } from '@/components/ui/textarea'
 import {
 	calcItemValue,
 	calcQuoteTotals,
+	describeBonusRenewal,
 	describePayment,
 	formatCurrency,
 	formatDate,
@@ -63,6 +65,22 @@ interface ItemValues {
 	monthlyDuration: string
 	source: string
 }
+
+interface BonusValues {
+	key: string
+	name: string
+	freeMonths: string
+	renewalFee: string
+	renewalCycle: 'anual' | 'mensal'
+}
+
+const newBonus = (key: string, name = ''): BonusValues => ({
+	key,
+	name,
+	freeMonths: '12',
+	renewalFee: '0',
+	renewalCycle: 'anual',
+})
 
 const complexityLabels: Record<string, string> = {
 	baixa: 'Baixa',
@@ -158,6 +176,7 @@ export function QuoteForm({
 		description: quote?.description ?? '',
 		clientName: quote?.clientName ?? '',
 		clientEmail: quote?.clientEmail ?? '',
+		clientPhone: quote?.clientPhone ?? '',
 		hourlyRate: String(quote?.hourlyRate ?? 150),
 		discount: String(quote?.discount ?? 0),
 		urgencyFee: String(quote?.urgencyFee ?? 0),
@@ -187,7 +206,17 @@ export function QuoteForm({
 				]),
 			),
 	)
+	const [bonuses, setBonuses] = useState<BonusValues[]>(
+		(quote?.bonuses ?? []).map((bonus) => ({
+			key: bonus.id,
+			name: bonus.name,
+			freeMonths: String(bonus.freeMonths),
+			renewalFee: String(bonus.renewalFee),
+			renewalCycle: bonus.renewalCycle === 'mensal' ? 'mensal' : 'anual',
+		})),
+	)
 	const itemCounter = useRef(items.length)
+	const bonusCounter = useRef(bonuses.length)
 
 	function setField(key: keyof typeof values, value: string) {
 		setValues((current) => ({ ...current, [key]: value }))
@@ -198,11 +227,33 @@ export function QuoteForm({
 		if (value === 'manual') {
 			setField('clientName', '')
 			setField('clientEmail', '')
+			setField('clientPhone', '')
 			return
 		}
 		const client = clients.find((option) => option.id === value)
 		setField('clientName', client?.name ?? '')
 		setField('clientEmail', client?.email ?? '')
+		setField('clientPhone', client?.phone ?? '')
+	}
+
+	function addBonus(name = '') {
+		bonusCounter.current += 1
+		const key = `bonus-${bonusCounter.current}`
+		setBonuses((current) => [...current, newBonus(key, name)])
+	}
+
+	function setBonusField(index: number, key: keyof BonusValues, value: string) {
+		setBonuses((current) =>
+			current.map((bonus, bonusIndex) =>
+				bonusIndex === index ? { ...bonus, [key]: value } : bonus,
+			),
+		)
+	}
+
+	function removeBonus(index: number) {
+		setBonuses((current) =>
+			current.filter((_, bonusIndex) => bonusIndex !== index),
+		)
 	}
 
 	function setItemField(index: number, key: keyof ItemValues, value: string) {
@@ -307,6 +358,10 @@ export function QuoteForm({
 			toast.error('Informe o nome de todos os itens.')
 			return
 		}
+		if (bonuses.some((bonus) => !bonus.name.trim())) {
+			toast.error('Informe o nome de todas as gratuidades.')
+			return
+		}
 
 		const input: QuoteInput = {
 			title: values.title,
@@ -314,6 +369,7 @@ export function QuoteForm({
 			clientId: clientMode === 'manual' ? undefined : clientMode,
 			clientName: values.clientName,
 			clientEmail: values.clientEmail || undefined,
+			clientPhone: values.clientPhone || undefined,
 			hourlyRate: Number(values.hourlyRate) || 0,
 			discount: Number(values.discount) || 0,
 			urgencyFee: Number(values.urgencyFee) || 0,
@@ -326,6 +382,12 @@ export function QuoteForm({
 				hours: Number(item.hours) || 0,
 				monthlyFee: Number(item.monthlyFee) || 0,
 				monthlyDuration: Number(item.monthlyDuration) || 12,
+			})),
+			bonuses: bonuses.map((bonus) => ({
+				name: bonus.name,
+				freeMonths: Number(bonus.freeMonths) || 0,
+				renewalFee: Number(bonus.renewalFee) || 0,
+				renewalCycle: bonus.renewalCycle,
 			})),
 		}
 
@@ -525,10 +587,22 @@ export function QuoteForm({
 										}
 									/>
 								</div>
+								<div className="flex flex-col gap-2">
+									<Label htmlFor="quote-client-phone">Telefone / WhatsApp</Label>
+									<Input
+										id="quote-client-phone"
+										type="tel"
+										value={values.clientPhone}
+										onChange={(event) =>
+											setField('clientPhone', event.target.value)
+										}
+										placeholder="(11) 99999-9999"
+									/>
+								</div>
 							</div>
 							{clientMode !== 'manual' ? (
 								<p className="font-mono text-[10px] text-foreground/35">
-									Dados carregados do cadastro. Para alterar, selecione
+									Nome e e-mail carregados do cadastro. Para alterar, selecione
 									“Informar manualmente”.
 								</p>
 							) : null}
@@ -851,6 +925,163 @@ export function QuoteForm({
 									)
 								})}
 							</div>
+						</div>
+					</section>
+
+					<section className="rounded-[2px] border border-white/10 bg-card p-6">
+						<StepHeader
+							step="05"
+							icon={Gift}
+							title="Tempo grátis"
+							description="Domínio, hospedagem ou outro serviço grátis por um período. Depois, defina o valor de renovação."
+						/>
+						<div className="mt-5 flex flex-col gap-4">
+							<div className="flex flex-wrap gap-2">
+								<Button
+									type="button"
+									variant="outline"
+									size="sm"
+									onClick={() => addBonus('Domínio')}
+								>
+									<Plus className="size-4" />
+									Domínio
+								</Button>
+								<Button
+									type="button"
+									variant="outline"
+									size="sm"
+									onClick={() => addBonus('Hospedagem')}
+								>
+									<Plus className="size-4" />
+									Hospedagem
+								</Button>
+								<Button
+									type="button"
+									variant="outline"
+									size="sm"
+									onClick={() => addBonus()}
+								>
+									<Plus className="size-4" />
+									Outro
+								</Button>
+							</div>
+
+							{bonuses.length === 0 ? (
+								<p className="font-mono text-[10px] text-foreground/35">
+									Nenhuma gratuidade adicionada. Use os botões acima para
+									oferecer, por exemplo, domínio e hospedagem grátis por 12
+									meses.
+								</p>
+							) : (
+								<div className="overflow-x-auto">
+									<table className="w-full min-w-[640px] text-left">
+										<thead>
+											<tr className="border-b border-white/10 font-mono text-[10px] uppercase tracking-widest text-foreground/40">
+												<th className="py-2 pr-3">Item</th>
+												<th className="py-2 pr-3">Grátis (meses)</th>
+												<th className="py-2 pr-3">Depois (R$)</th>
+												<th className="py-2 pr-3">Cobrança</th>
+												<th className="py-2" />
+											</tr>
+										</thead>
+										<tbody>
+											{bonuses.map((bonus, index) => (
+												<tr key={bonus.key} className="border-b border-white/5">
+													<td className="py-2 pr-3">
+														<Input
+															aria-label={`Nome da gratuidade ${index + 1}`}
+															value={bonus.name}
+															onChange={(event) =>
+																setBonusField(index, 'name', event.target.value)
+															}
+															placeholder="Domínio"
+														/>
+													</td>
+													<td className="py-2 pr-3">
+														<Input
+															aria-label={`Meses grátis ${index + 1}`}
+															type="number"
+															min="0"
+															step="1"
+															value={bonus.freeMonths}
+															onChange={(event) =>
+																setBonusField(
+																	index,
+																	'freeMonths',
+																	event.target.value,
+																)
+															}
+														/>
+													</td>
+													<td className="py-2 pr-3">
+														<Input
+															aria-label={`Valor de renovação ${index + 1}`}
+															type="number"
+															min="0"
+															step="any"
+															value={bonus.renewalFee}
+															onChange={(event) =>
+																setBonusField(
+																	index,
+																	'renewalFee',
+																	event.target.value,
+																)
+															}
+														/>
+													</td>
+													<td className="py-2 pr-3">
+														<Select
+															value={bonus.renewalCycle}
+															onValueChange={(value) =>
+																setBonusField(index, 'renewalCycle', value)
+															}
+														>
+															<SelectTrigger
+																aria-label={`Ciclo de cobrança ${index + 1}`}
+															>
+																<SelectValue />
+															</SelectTrigger>
+															<SelectContent>
+																<SelectItem value="anual">Por ano</SelectItem>
+																<SelectItem value="mensal">Por mês</SelectItem>
+															</SelectContent>
+														</Select>
+													</td>
+													<td className="py-2 text-right">
+														<Button
+															type="button"
+															variant="ghost"
+															size="icon"
+															aria-label={`Remover gratuidade ${index + 1}`}
+															onClick={() => removeBonus(index)}
+														>
+															<Trash2 className="size-4 text-destructive" />
+														</Button>
+													</td>
+												</tr>
+											))}
+										</tbody>
+									</table>
+								</div>
+							)}
+
+							{bonuses.length > 0 ? (
+								<div className="flex flex-col gap-0.5">
+									{bonuses.map((bonus) => (
+										<p
+											key={bonus.key}
+											className="font-mono text-[10px] text-foreground/35"
+										>
+											{bonus.name || 'Item'}:{' '}
+											{describeBonusRenewal({
+												freeMonths: Number(bonus.freeMonths) || 0,
+												renewalFee: Number(bonus.renewalFee) || 0,
+												renewalCycle: bonus.renewalCycle,
+											})}
+										</p>
+									))}
+								</div>
+							) : null}
 						</div>
 					</section>
 				</div>
