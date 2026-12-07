@@ -44,6 +44,8 @@ export type FinanceEntryMinAggregateOutputType = {
   date: Date | null
   monthly: boolean | null
   endsOn: string | null
+  subscriptionId: string | null
+  dueOn: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -58,6 +60,8 @@ export type FinanceEntryMaxAggregateOutputType = {
   date: Date | null
   monthly: boolean | null
   endsOn: string | null
+  subscriptionId: string | null
+  dueOn: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -72,6 +76,8 @@ export type FinanceEntryCountAggregateOutputType = {
   date: number
   monthly: number
   endsOn: number
+  subscriptionId: number
+  dueOn: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -96,6 +102,8 @@ export type FinanceEntryMinAggregateInputType = {
   date?: true
   monthly?: true
   endsOn?: true
+  subscriptionId?: true
+  dueOn?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -110,6 +118,8 @@ export type FinanceEntryMaxAggregateInputType = {
   date?: true
   monthly?: true
   endsOn?: true
+  subscriptionId?: true
+  dueOn?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -124,6 +134,8 @@ export type FinanceEntryCountAggregateInputType = {
   date?: true
   monthly?: true
   endsOn?: true
+  subscriptionId?: true
+  dueOn?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -225,6 +237,8 @@ export type FinanceEntryGroupByOutputType = {
   date: Date
   monthly: boolean
   endsOn: string | null
+  subscriptionId: string | null
+  dueOn: Date | null
   createdAt: Date
   updatedAt: Date
   _count: FinanceEntryCountAggregateOutputType | null
@@ -262,8 +276,11 @@ export type FinanceEntryWhereInput = {
   date?: Prisma.DateTimeFilter<"FinanceEntry"> | Date | string
   monthly?: Prisma.BoolFilter<"FinanceEntry"> | boolean
   endsOn?: Prisma.StringNullableFilter<"FinanceEntry"> | string | null
+  subscriptionId?: Prisma.StringNullableFilter<"FinanceEntry"> | string | null
+  dueOn?: Prisma.DateTimeNullableFilter<"FinanceEntry"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"FinanceEntry"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FinanceEntry"> | Date | string
+  subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
 }
 
 export type FinanceEntryOrderByWithRelationInput = {
@@ -276,12 +293,16 @@ export type FinanceEntryOrderByWithRelationInput = {
   date?: Prisma.SortOrder
   monthly?: Prisma.SortOrder
   endsOn?: Prisma.SortOrderInput | Prisma.SortOrder
+  subscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  dueOn?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  subscription?: Prisma.SubscriptionOrderByWithRelationInput
 }
 
 export type FinanceEntryWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  subscriptionId_dueOn?: Prisma.FinanceEntrySubscriptionIdDueOnCompoundUniqueInput
   AND?: Prisma.FinanceEntryWhereInput | Prisma.FinanceEntryWhereInput[]
   OR?: Prisma.FinanceEntryWhereInput[]
   NOT?: Prisma.FinanceEntryWhereInput | Prisma.FinanceEntryWhereInput[]
@@ -293,9 +314,12 @@ export type FinanceEntryWhereUniqueInput = Prisma.AtLeast<{
   date?: Prisma.DateTimeFilter<"FinanceEntry"> | Date | string
   monthly?: Prisma.BoolFilter<"FinanceEntry"> | boolean
   endsOn?: Prisma.StringNullableFilter<"FinanceEntry"> | string | null
+  subscriptionId?: Prisma.StringNullableFilter<"FinanceEntry"> | string | null
+  dueOn?: Prisma.DateTimeNullableFilter<"FinanceEntry"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"FinanceEntry"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FinanceEntry"> | Date | string
-}, "id">
+  subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
+}, "id" | "subscriptionId_dueOn">
 
 export type FinanceEntryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -307,6 +331,8 @@ export type FinanceEntryOrderByWithAggregationInput = {
   date?: Prisma.SortOrder
   monthly?: Prisma.SortOrder
   endsOn?: Prisma.SortOrderInput | Prisma.SortOrder
+  subscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  dueOn?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.FinanceEntryCountOrderByAggregateInput
@@ -329,6 +355,8 @@ export type FinanceEntryScalarWhereWithAggregatesInput = {
   date?: Prisma.DateTimeWithAggregatesFilter<"FinanceEntry"> | Date | string
   monthly?: Prisma.BoolWithAggregatesFilter<"FinanceEntry"> | boolean
   endsOn?: Prisma.StringNullableWithAggregatesFilter<"FinanceEntry"> | string | null
+  subscriptionId?: Prisma.StringNullableWithAggregatesFilter<"FinanceEntry"> | string | null
+  dueOn?: Prisma.DateTimeNullableWithAggregatesFilter<"FinanceEntry"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"FinanceEntry"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"FinanceEntry"> | Date | string
 }
@@ -343,8 +371,10 @@ export type FinanceEntryCreateInput = {
   date: Date | string
   monthly?: boolean
   endsOn?: string | null
+  dueOn?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutEntriesInput
 }
 
 export type FinanceEntryUncheckedCreateInput = {
@@ -357,6 +387,8 @@ export type FinanceEntryUncheckedCreateInput = {
   date: Date | string
   monthly?: boolean
   endsOn?: string | null
+  subscriptionId?: string | null
+  dueOn?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -371,8 +403,10 @@ export type FinanceEntryUpdateInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   monthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   endsOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subscription?: Prisma.SubscriptionUpdateOneWithoutEntriesNestedInput
 }
 
 export type FinanceEntryUncheckedUpdateInput = {
@@ -385,6 +419,8 @@ export type FinanceEntryUncheckedUpdateInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   monthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   endsOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -399,6 +435,8 @@ export type FinanceEntryCreateManyInput = {
   date: Date | string
   monthly?: boolean
   endsOn?: string | null
+  subscriptionId?: string | null
+  dueOn?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -413,6 +451,7 @@ export type FinanceEntryUpdateManyMutationInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   monthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   endsOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -427,8 +466,15 @@ export type FinanceEntryUncheckedUpdateManyInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   monthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   endsOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FinanceEntrySubscriptionIdDueOnCompoundUniqueInput = {
+  subscriptionId: string
+  dueOn: Date | string
 }
 
 export type FinanceEntryCountOrderByAggregateInput = {
@@ -441,6 +487,8 @@ export type FinanceEntryCountOrderByAggregateInput = {
   date?: Prisma.SortOrder
   monthly?: Prisma.SortOrder
   endsOn?: Prisma.SortOrder
+  subscriptionId?: Prisma.SortOrder
+  dueOn?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -459,6 +507,8 @@ export type FinanceEntryMaxOrderByAggregateInput = {
   date?: Prisma.SortOrder
   monthly?: Prisma.SortOrder
   endsOn?: Prisma.SortOrder
+  subscriptionId?: Prisma.SortOrder
+  dueOn?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -473,12 +523,201 @@ export type FinanceEntryMinOrderByAggregateInput = {
   date?: Prisma.SortOrder
   monthly?: Prisma.SortOrder
   endsOn?: Prisma.SortOrder
+  subscriptionId?: Prisma.SortOrder
+  dueOn?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type FinanceEntrySumOrderByAggregateInput = {
   amountCents?: Prisma.SortOrder
+}
+
+export type FinanceEntryListRelationFilter = {
+  every?: Prisma.FinanceEntryWhereInput
+  some?: Prisma.FinanceEntryWhereInput
+  none?: Prisma.FinanceEntryWhereInput
+}
+
+export type FinanceEntryOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type FinanceEntryCreateNestedManyWithoutSubscriptionInput = {
+  create?: Prisma.XOR<Prisma.FinanceEntryCreateWithoutSubscriptionInput, Prisma.FinanceEntryUncheckedCreateWithoutSubscriptionInput> | Prisma.FinanceEntryCreateWithoutSubscriptionInput[] | Prisma.FinanceEntryUncheckedCreateWithoutSubscriptionInput[]
+  connectOrCreate?: Prisma.FinanceEntryCreateOrConnectWithoutSubscriptionInput | Prisma.FinanceEntryCreateOrConnectWithoutSubscriptionInput[]
+  createMany?: Prisma.FinanceEntryCreateManySubscriptionInputEnvelope
+  connect?: Prisma.FinanceEntryWhereUniqueInput | Prisma.FinanceEntryWhereUniqueInput[]
+}
+
+export type FinanceEntryUncheckedCreateNestedManyWithoutSubscriptionInput = {
+  create?: Prisma.XOR<Prisma.FinanceEntryCreateWithoutSubscriptionInput, Prisma.FinanceEntryUncheckedCreateWithoutSubscriptionInput> | Prisma.FinanceEntryCreateWithoutSubscriptionInput[] | Prisma.FinanceEntryUncheckedCreateWithoutSubscriptionInput[]
+  connectOrCreate?: Prisma.FinanceEntryCreateOrConnectWithoutSubscriptionInput | Prisma.FinanceEntryCreateOrConnectWithoutSubscriptionInput[]
+  createMany?: Prisma.FinanceEntryCreateManySubscriptionInputEnvelope
+  connect?: Prisma.FinanceEntryWhereUniqueInput | Prisma.FinanceEntryWhereUniqueInput[]
+}
+
+export type FinanceEntryUpdateManyWithoutSubscriptionNestedInput = {
+  create?: Prisma.XOR<Prisma.FinanceEntryCreateWithoutSubscriptionInput, Prisma.FinanceEntryUncheckedCreateWithoutSubscriptionInput> | Prisma.FinanceEntryCreateWithoutSubscriptionInput[] | Prisma.FinanceEntryUncheckedCreateWithoutSubscriptionInput[]
+  connectOrCreate?: Prisma.FinanceEntryCreateOrConnectWithoutSubscriptionInput | Prisma.FinanceEntryCreateOrConnectWithoutSubscriptionInput[]
+  upsert?: Prisma.FinanceEntryUpsertWithWhereUniqueWithoutSubscriptionInput | Prisma.FinanceEntryUpsertWithWhereUniqueWithoutSubscriptionInput[]
+  createMany?: Prisma.FinanceEntryCreateManySubscriptionInputEnvelope
+  set?: Prisma.FinanceEntryWhereUniqueInput | Prisma.FinanceEntryWhereUniqueInput[]
+  disconnect?: Prisma.FinanceEntryWhereUniqueInput | Prisma.FinanceEntryWhereUniqueInput[]
+  delete?: Prisma.FinanceEntryWhereUniqueInput | Prisma.FinanceEntryWhereUniqueInput[]
+  connect?: Prisma.FinanceEntryWhereUniqueInput | Prisma.FinanceEntryWhereUniqueInput[]
+  update?: Prisma.FinanceEntryUpdateWithWhereUniqueWithoutSubscriptionInput | Prisma.FinanceEntryUpdateWithWhereUniqueWithoutSubscriptionInput[]
+  updateMany?: Prisma.FinanceEntryUpdateManyWithWhereWithoutSubscriptionInput | Prisma.FinanceEntryUpdateManyWithWhereWithoutSubscriptionInput[]
+  deleteMany?: Prisma.FinanceEntryScalarWhereInput | Prisma.FinanceEntryScalarWhereInput[]
+}
+
+export type FinanceEntryUncheckedUpdateManyWithoutSubscriptionNestedInput = {
+  create?: Prisma.XOR<Prisma.FinanceEntryCreateWithoutSubscriptionInput, Prisma.FinanceEntryUncheckedCreateWithoutSubscriptionInput> | Prisma.FinanceEntryCreateWithoutSubscriptionInput[] | Prisma.FinanceEntryUncheckedCreateWithoutSubscriptionInput[]
+  connectOrCreate?: Prisma.FinanceEntryCreateOrConnectWithoutSubscriptionInput | Prisma.FinanceEntryCreateOrConnectWithoutSubscriptionInput[]
+  upsert?: Prisma.FinanceEntryUpsertWithWhereUniqueWithoutSubscriptionInput | Prisma.FinanceEntryUpsertWithWhereUniqueWithoutSubscriptionInput[]
+  createMany?: Prisma.FinanceEntryCreateManySubscriptionInputEnvelope
+  set?: Prisma.FinanceEntryWhereUniqueInput | Prisma.FinanceEntryWhereUniqueInput[]
+  disconnect?: Prisma.FinanceEntryWhereUniqueInput | Prisma.FinanceEntryWhereUniqueInput[]
+  delete?: Prisma.FinanceEntryWhereUniqueInput | Prisma.FinanceEntryWhereUniqueInput[]
+  connect?: Prisma.FinanceEntryWhereUniqueInput | Prisma.FinanceEntryWhereUniqueInput[]
+  update?: Prisma.FinanceEntryUpdateWithWhereUniqueWithoutSubscriptionInput | Prisma.FinanceEntryUpdateWithWhereUniqueWithoutSubscriptionInput[]
+  updateMany?: Prisma.FinanceEntryUpdateManyWithWhereWithoutSubscriptionInput | Prisma.FinanceEntryUpdateManyWithWhereWithoutSubscriptionInput[]
+  deleteMany?: Prisma.FinanceEntryScalarWhereInput | Prisma.FinanceEntryScalarWhereInput[]
+}
+
+export type FinanceEntryCreateWithoutSubscriptionInput = {
+  id?: string
+  kind: string
+  description: string
+  category: string
+  amountCents: number
+  account?: string | null
+  date: Date | string
+  monthly?: boolean
+  endsOn?: string | null
+  dueOn?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type FinanceEntryUncheckedCreateWithoutSubscriptionInput = {
+  id?: string
+  kind: string
+  description: string
+  category: string
+  amountCents: number
+  account?: string | null
+  date: Date | string
+  monthly?: boolean
+  endsOn?: string | null
+  dueOn?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type FinanceEntryCreateOrConnectWithoutSubscriptionInput = {
+  where: Prisma.FinanceEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.FinanceEntryCreateWithoutSubscriptionInput, Prisma.FinanceEntryUncheckedCreateWithoutSubscriptionInput>
+}
+
+export type FinanceEntryCreateManySubscriptionInputEnvelope = {
+  data: Prisma.FinanceEntryCreateManySubscriptionInput | Prisma.FinanceEntryCreateManySubscriptionInput[]
+  skipDuplicates?: boolean
+}
+
+export type FinanceEntryUpsertWithWhereUniqueWithoutSubscriptionInput = {
+  where: Prisma.FinanceEntryWhereUniqueInput
+  update: Prisma.XOR<Prisma.FinanceEntryUpdateWithoutSubscriptionInput, Prisma.FinanceEntryUncheckedUpdateWithoutSubscriptionInput>
+  create: Prisma.XOR<Prisma.FinanceEntryCreateWithoutSubscriptionInput, Prisma.FinanceEntryUncheckedCreateWithoutSubscriptionInput>
+}
+
+export type FinanceEntryUpdateWithWhereUniqueWithoutSubscriptionInput = {
+  where: Prisma.FinanceEntryWhereUniqueInput
+  data: Prisma.XOR<Prisma.FinanceEntryUpdateWithoutSubscriptionInput, Prisma.FinanceEntryUncheckedUpdateWithoutSubscriptionInput>
+}
+
+export type FinanceEntryUpdateManyWithWhereWithoutSubscriptionInput = {
+  where: Prisma.FinanceEntryScalarWhereInput
+  data: Prisma.XOR<Prisma.FinanceEntryUpdateManyMutationInput, Prisma.FinanceEntryUncheckedUpdateManyWithoutSubscriptionInput>
+}
+
+export type FinanceEntryScalarWhereInput = {
+  AND?: Prisma.FinanceEntryScalarWhereInput | Prisma.FinanceEntryScalarWhereInput[]
+  OR?: Prisma.FinanceEntryScalarWhereInput[]
+  NOT?: Prisma.FinanceEntryScalarWhereInput | Prisma.FinanceEntryScalarWhereInput[]
+  id?: Prisma.StringFilter<"FinanceEntry"> | string
+  kind?: Prisma.StringFilter<"FinanceEntry"> | string
+  description?: Prisma.StringFilter<"FinanceEntry"> | string
+  category?: Prisma.StringFilter<"FinanceEntry"> | string
+  amountCents?: Prisma.IntFilter<"FinanceEntry"> | number
+  account?: Prisma.StringNullableFilter<"FinanceEntry"> | string | null
+  date?: Prisma.DateTimeFilter<"FinanceEntry"> | Date | string
+  monthly?: Prisma.BoolFilter<"FinanceEntry"> | boolean
+  endsOn?: Prisma.StringNullableFilter<"FinanceEntry"> | string | null
+  subscriptionId?: Prisma.StringNullableFilter<"FinanceEntry"> | string | null
+  dueOn?: Prisma.DateTimeNullableFilter<"FinanceEntry"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"FinanceEntry"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"FinanceEntry"> | Date | string
+}
+
+export type FinanceEntryCreateManySubscriptionInput = {
+  id?: string
+  kind: string
+  description: string
+  category: string
+  amountCents: number
+  account?: string | null
+  date: Date | string
+  monthly?: boolean
+  endsOn?: string | null
+  dueOn?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type FinanceEntryUpdateWithoutSubscriptionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  amountCents?: Prisma.IntFieldUpdateOperationsInput | number
+  account?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  endsOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FinanceEntryUncheckedUpdateWithoutSubscriptionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  amountCents?: Prisma.IntFieldUpdateOperationsInput | number
+  account?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  endsOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FinanceEntryUncheckedUpdateManyWithoutSubscriptionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  amountCents?: Prisma.IntFieldUpdateOperationsInput | number
+  account?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  endsOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -493,8 +732,11 @@ export type FinanceEntrySelect<ExtArgs extends runtime.Types.Extensions.Internal
   date?: boolean
   monthly?: boolean
   endsOn?: boolean
+  subscriptionId?: boolean
+  dueOn?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  subscription?: boolean | Prisma.FinanceEntry$subscriptionArgs<ExtArgs>
 }, ExtArgs["result"]["financeEntry"]>
 
 export type FinanceEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -507,8 +749,11 @@ export type FinanceEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   date?: boolean
   monthly?: boolean
   endsOn?: boolean
+  subscriptionId?: boolean
+  dueOn?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  subscription?: boolean | Prisma.FinanceEntry$subscriptionArgs<ExtArgs>
 }, ExtArgs["result"]["financeEntry"]>
 
 export type FinanceEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -521,8 +766,11 @@ export type FinanceEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   date?: boolean
   monthly?: boolean
   endsOn?: boolean
+  subscriptionId?: boolean
+  dueOn?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  subscription?: boolean | Prisma.FinanceEntry$subscriptionArgs<ExtArgs>
 }, ExtArgs["result"]["financeEntry"]>
 
 export type FinanceEntrySelectScalar = {
@@ -535,15 +783,28 @@ export type FinanceEntrySelectScalar = {
   date?: boolean
   monthly?: boolean
   endsOn?: boolean
+  subscriptionId?: boolean
+  dueOn?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type FinanceEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "kind" | "description" | "category" | "amountCents" | "account" | "date" | "monthly" | "endsOn" | "createdAt" | "updatedAt", ExtArgs["result"]["financeEntry"]>
+export type FinanceEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "kind" | "description" | "category" | "amountCents" | "account" | "date" | "monthly" | "endsOn" | "subscriptionId" | "dueOn" | "createdAt" | "updatedAt", ExtArgs["result"]["financeEntry"]>
+export type FinanceEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  subscription?: boolean | Prisma.FinanceEntry$subscriptionArgs<ExtArgs>
+}
+export type FinanceEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  subscription?: boolean | Prisma.FinanceEntry$subscriptionArgs<ExtArgs>
+}
+export type FinanceEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  subscription?: boolean | Prisma.FinanceEntry$subscriptionArgs<ExtArgs>
+}
 
 export type $FinanceEntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "FinanceEntry"
-  objects: {}
+  objects: {
+    subscription: Prisma.$SubscriptionPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     kind: string
@@ -554,6 +815,8 @@ export type $FinanceEntryPayload<ExtArgs extends runtime.Types.Extensions.Intern
     date: Date
     monthly: boolean
     endsOn: string | null
+    subscriptionId: string | null
+    dueOn: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["financeEntry"]>
@@ -950,6 +1213,7 @@ readonly fields: FinanceEntryFieldRefs;
  */
 export interface Prisma__FinanceEntryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  subscription<T extends Prisma.FinanceEntry$subscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceEntry$subscriptionArgs<ExtArgs>>): Prisma.Prisma__SubscriptionClient<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -988,6 +1252,8 @@ export interface FinanceEntryFieldRefs {
   readonly date: Prisma.FieldRef<"FinanceEntry", 'DateTime'>
   readonly monthly: Prisma.FieldRef<"FinanceEntry", 'Boolean'>
   readonly endsOn: Prisma.FieldRef<"FinanceEntry", 'String'>
+  readonly subscriptionId: Prisma.FieldRef<"FinanceEntry", 'String'>
+  readonly dueOn: Prisma.FieldRef<"FinanceEntry", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"FinanceEntry", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"FinanceEntry", 'DateTime'>
 }
@@ -1007,6 +1273,10 @@ export type FinanceEntryFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.
    */
   omit?: Prisma.FinanceEntryOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceEntryInclude<ExtArgs> | null
+  /**
    * Filter, which FinanceEntry to fetch.
    */
   where: Prisma.FinanceEntryWhereUniqueInput
@@ -1025,6 +1295,10 @@ export type FinanceEntryFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Exte
    */
   omit?: Prisma.FinanceEntryOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceEntryInclude<ExtArgs> | null
+  /**
    * Filter, which FinanceEntry to fetch.
    */
   where: Prisma.FinanceEntryWhereUniqueInput
@@ -1042,6 +1316,10 @@ export type FinanceEntryFindFirstArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the FinanceEntry
    */
   omit?: Prisma.FinanceEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceEntryInclude<ExtArgs> | null
   /**
    * Filter, which FinanceEntry to fetch.
    */
@@ -1091,6 +1369,10 @@ export type FinanceEntryFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Exten
    */
   omit?: Prisma.FinanceEntryOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceEntryInclude<ExtArgs> | null
+  /**
    * Filter, which FinanceEntry to fetch.
    */
   where?: Prisma.FinanceEntryWhereInput
@@ -1138,6 +1420,10 @@ export type FinanceEntryFindManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the FinanceEntry
    */
   omit?: Prisma.FinanceEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceEntryInclude<ExtArgs> | null
   /**
    * Filter, which FinanceEntries to fetch.
    */
@@ -1187,6 +1473,10 @@ export type FinanceEntryCreateArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   omit?: Prisma.FinanceEntryOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceEntryInclude<ExtArgs> | null
+  /**
    * The data needed to create a FinanceEntry.
    */
   data: Prisma.XOR<Prisma.FinanceEntryCreateInput, Prisma.FinanceEntryUncheckedCreateInput>
@@ -1220,6 +1510,10 @@ export type FinanceEntryCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    */
   data: Prisma.FinanceEntryCreateManyInput | Prisma.FinanceEntryCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceEntryIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1234,6 +1528,10 @@ export type FinanceEntryUpdateArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the FinanceEntry
    */
   omit?: Prisma.FinanceEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceEntryInclude<ExtArgs> | null
   /**
    * The data needed to update a FinanceEntry.
    */
@@ -1286,6 +1584,10 @@ export type FinanceEntryUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    * Limit how many FinanceEntries to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceEntryIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1300,6 +1602,10 @@ export type FinanceEntryUpsertArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the FinanceEntry
    */
   omit?: Prisma.FinanceEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceEntryInclude<ExtArgs> | null
   /**
    * The filter to search for the FinanceEntry to update in case it exists.
    */
@@ -1327,6 +1633,10 @@ export type FinanceEntryDeleteArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   omit?: Prisma.FinanceEntryOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceEntryInclude<ExtArgs> | null
+  /**
    * Filter which FinanceEntry to delete.
    */
   where: Prisma.FinanceEntryWhereUniqueInput
@@ -1347,6 +1657,25 @@ export type FinanceEntryDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
+ * FinanceEntry.subscription
+ */
+export type FinanceEntry$subscriptionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Subscription
+   */
+  select?: Prisma.SubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Subscription
+   */
+  omit?: Prisma.SubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SubscriptionInclude<ExtArgs> | null
+  where?: Prisma.SubscriptionWhereInput
+}
+
+/**
  * FinanceEntry without action
  */
 export type FinanceEntryDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1358,4 +1687,8 @@ export type FinanceEntryDefaultArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the FinanceEntry
    */
   omit?: Prisma.FinanceEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceEntryInclude<ExtArgs> | null
 }

@@ -1,18 +1,31 @@
 import { getDomains } from '@/app/(auth)/dashboard/domains/_data-access/get-domains'
-import { buildAlertEmail } from '@/lib/domains'
+import { getSubscriptions } from '@/app/(auth)/dashboard/subscriptions/_data-access/get-subscriptions'
+import { buildAlertEmail, todayInSaoPaulo } from '@/lib/domains'
 import { sendCompanyEmail } from '@/lib/email'
+import { buildSubscriptionEmail } from '@/lib/subscriptions'
 
 export const dynamic = 'force-dynamic'
 
-/** Chamada uma vez por dia pelo Cron da Vercel (ver vercel.json). */
+/**
+ * Avisos diários (domínios e mensalidades), só para a empresa.
+ * Chamada pelo Cron da Vercel (ver vercel.json).
+ */
 export async function GET(request: Request) {
 	const secret = process.env.CRON_SECRET
 	if (!secret || request.headers.get('authorization') !== `Bearer ${secret}`) {
 		return Response.json({ error: 'Unauthorized' }, { status: 401 })
 	}
 
-	const email = buildAlertEmail(await getDomains())
-	if (email) await sendCompanyEmail(email)
+	const [domains, subscriptions] = await Promise.all([
+		getDomains(),
+		getSubscriptions(),
+	])
+	const emails = [
+		buildAlertEmail(domains),
+		buildSubscriptionEmail(subscriptions, todayInSaoPaulo()),
+	].filter((email) => email !== null)
 
-	return Response.json({ sent: Boolean(email) })
+	for (const email of emails) await sendCompanyEmail(email)
+
+	return Response.json({ sent: emails.length })
 }

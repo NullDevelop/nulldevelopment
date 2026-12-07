@@ -209,6 +209,7 @@ export type ClientWhereInput = {
   quotes?: Prisma.QuoteListRelationFilter
   contracts?: Prisma.ContractListRelationFilter
   leads?: Prisma.LeadListRelationFilter
+  subscriptions?: Prisma.SubscriptionListRelationFilter
 }
 
 export type ClientOrderByWithRelationInput = {
@@ -223,6 +224,7 @@ export type ClientOrderByWithRelationInput = {
   quotes?: Prisma.QuoteOrderByRelationAggregateInput
   contracts?: Prisma.ContractOrderByRelationAggregateInput
   leads?: Prisma.LeadOrderByRelationAggregateInput
+  subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput
 }
 
 export type ClientWhereUniqueInput = Prisma.AtLeast<{
@@ -240,6 +242,7 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   quotes?: Prisma.QuoteListRelationFilter
   contracts?: Prisma.ContractListRelationFilter
   leads?: Prisma.LeadListRelationFilter
+  subscriptions?: Prisma.SubscriptionListRelationFilter
 }, "id">
 
 export type ClientOrderByWithAggregationInput = {
@@ -282,6 +285,7 @@ export type ClientCreateInput = {
   quotes?: Prisma.QuoteCreateNestedManyWithoutClientInput
   contracts?: Prisma.ContractCreateNestedManyWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateInput = {
@@ -296,6 +300,7 @@ export type ClientUncheckedCreateInput = {
   quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutClientInput
   contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientUpdateInput = {
@@ -310,6 +315,7 @@ export type ClientUpdateInput = {
   quotes?: Prisma.QuoteUpdateManyWithoutClientNestedInput
   contracts?: Prisma.ContractUpdateManyWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateInput = {
@@ -324,6 +330,7 @@ export type ClientUncheckedUpdateInput = {
   quotes?: Prisma.QuoteUncheckedUpdateManyWithoutClientNestedInput
   contracts?: Prisma.ContractUncheckedUpdateManyWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateManyInput = {
@@ -445,6 +452,22 @@ export type ClientUpdateOneWithoutLeadsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutLeadsInput, Prisma.ClientUpdateWithoutLeadsInput>, Prisma.ClientUncheckedUpdateWithoutLeadsInput>
 }
 
+export type ClientCreateNestedOneWithoutSubscriptionsInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutSubscriptionsInput, Prisma.ClientUncheckedCreateWithoutSubscriptionsInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutSubscriptionsInput
+  connect?: Prisma.ClientWhereUniqueInput
+}
+
+export type ClientUpdateOneWithoutSubscriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutSubscriptionsInput, Prisma.ClientUncheckedCreateWithoutSubscriptionsInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutSubscriptionsInput
+  upsert?: Prisma.ClientUpsertWithoutSubscriptionsInput
+  disconnect?: Prisma.ClientWhereInput | boolean
+  delete?: Prisma.ClientWhereInput | boolean
+  connect?: Prisma.ClientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutSubscriptionsInput, Prisma.ClientUpdateWithoutSubscriptionsInput>, Prisma.ClientUncheckedUpdateWithoutSubscriptionsInput>
+}
+
 export type ClientCreateWithoutQuotesInput = {
   id?: string
   name: string
@@ -456,6 +479,7 @@ export type ClientCreateWithoutQuotesInput = {
   updatedAt?: Date | string
   contracts?: Prisma.ContractCreateNestedManyWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutQuotesInput = {
@@ -469,6 +493,7 @@ export type ClientUncheckedCreateWithoutQuotesInput = {
   updatedAt?: Date | string
   contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutQuotesInput = {
@@ -498,6 +523,7 @@ export type ClientUpdateWithoutQuotesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contracts?: Prisma.ContractUpdateManyWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutQuotesInput = {
@@ -511,6 +537,7 @@ export type ClientUncheckedUpdateWithoutQuotesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contracts?: Prisma.ContractUncheckedUpdateManyWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutContractsInput = {
@@ -524,6 +551,7 @@ export type ClientCreateWithoutContractsInput = {
   updatedAt?: Date | string
   quotes?: Prisma.QuoteCreateNestedManyWithoutClientInput
   leads?: Prisma.LeadCreateNestedManyWithoutClientInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutContractsInput = {
@@ -537,6 +565,7 @@ export type ClientUncheckedCreateWithoutContractsInput = {
   updatedAt?: Date | string
   quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutClientInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutContractsInput = {
@@ -566,6 +595,7 @@ export type ClientUpdateWithoutContractsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotes?: Prisma.QuoteUpdateManyWithoutClientNestedInput
   leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutContractsInput = {
@@ -579,6 +609,7 @@ export type ClientUncheckedUpdateWithoutContractsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotes?: Prisma.QuoteUncheckedUpdateManyWithoutClientNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutLeadsInput = {
@@ -592,6 +623,7 @@ export type ClientCreateWithoutLeadsInput = {
   updatedAt?: Date | string
   quotes?: Prisma.QuoteCreateNestedManyWithoutClientInput
   contracts?: Prisma.ContractCreateNestedManyWithoutClientInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutLeadsInput = {
@@ -605,6 +637,7 @@ export type ClientUncheckedCreateWithoutLeadsInput = {
   updatedAt?: Date | string
   quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutClientInput
   contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutClientInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutLeadsInput = {
@@ -634,6 +667,7 @@ export type ClientUpdateWithoutLeadsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotes?: Prisma.QuoteUpdateManyWithoutClientNestedInput
   contracts?: Prisma.ContractUpdateManyWithoutClientNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutLeadsInput = {
@@ -647,6 +681,79 @@ export type ClientUncheckedUpdateWithoutLeadsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotes?: Prisma.QuoteUncheckedUpdateManyWithoutClientNestedInput
   contracts?: Prisma.ContractUncheckedUpdateManyWithoutClientNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientCreateWithoutSubscriptionsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  document?: string | null
+  phone?: string | null
+  address?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  quotes?: Prisma.QuoteCreateNestedManyWithoutClientInput
+  contracts?: Prisma.ContractCreateNestedManyWithoutClientInput
+  leads?: Prisma.LeadCreateNestedManyWithoutClientInput
+}
+
+export type ClientUncheckedCreateWithoutSubscriptionsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  document?: string | null
+  phone?: string | null
+  address?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutClientInput
+  contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutClientInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutClientInput
+}
+
+export type ClientCreateOrConnectWithoutSubscriptionsInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutSubscriptionsInput, Prisma.ClientUncheckedCreateWithoutSubscriptionsInput>
+}
+
+export type ClientUpsertWithoutSubscriptionsInput = {
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutSubscriptionsInput, Prisma.ClientUncheckedUpdateWithoutSubscriptionsInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutSubscriptionsInput, Prisma.ClientUncheckedCreateWithoutSubscriptionsInput>
+  where?: Prisma.ClientWhereInput
+}
+
+export type ClientUpdateToOneWithWhereWithoutSubscriptionsInput = {
+  where?: Prisma.ClientWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutSubscriptionsInput, Prisma.ClientUncheckedUpdateWithoutSubscriptionsInput>
+}
+
+export type ClientUpdateWithoutSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  document?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  quotes?: Prisma.QuoteUpdateManyWithoutClientNestedInput
+  contracts?: Prisma.ContractUpdateManyWithoutClientNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  document?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  quotes?: Prisma.QuoteUncheckedUpdateManyWithoutClientNestedInput
+  contracts?: Prisma.ContractUncheckedUpdateManyWithoutClientNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutClientNestedInput
 }
 
 
@@ -658,12 +765,14 @@ export type ClientCountOutputType = {
   quotes: number
   contracts: number
   leads: number
+  subscriptions: number
 }
 
 export type ClientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   quotes?: boolean | ClientCountOutputTypeCountQuotesArgs
   contracts?: boolean | ClientCountOutputTypeCountContractsArgs
   leads?: boolean | ClientCountOutputTypeCountLeadsArgs
+  subscriptions?: boolean | ClientCountOutputTypeCountSubscriptionsArgs
 }
 
 /**
@@ -697,6 +806,13 @@ export type ClientCountOutputTypeCountLeadsArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.LeadWhereInput
 }
 
+/**
+ * ClientCountOutputType without action
+ */
+export type ClientCountOutputTypeCountSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SubscriptionWhereInput
+}
+
 
 export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -710,6 +826,7 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   quotes?: boolean | Prisma.Client$quotesArgs<ExtArgs>
   contracts?: boolean | Prisma.Client$contractsArgs<ExtArgs>
   leads?: boolean | Prisma.Client$leadsArgs<ExtArgs>
+  subscriptions?: boolean | Prisma.Client$subscriptionsArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
@@ -751,6 +868,7 @@ export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   quotes?: boolean | Prisma.Client$quotesArgs<ExtArgs>
   contracts?: boolean | Prisma.Client$contractsArgs<ExtArgs>
   leads?: boolean | Prisma.Client$leadsArgs<ExtArgs>
+  subscriptions?: boolean | Prisma.Client$subscriptionsArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ClientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -762,6 +880,7 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     quotes: Prisma.$QuotePayload<ExtArgs>[]
     contracts: Prisma.$ContractPayload<ExtArgs>[]
     leads: Prisma.$LeadPayload<ExtArgs>[]
+    subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1169,6 +1288,7 @@ export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.T
   quotes<T extends Prisma.Client$quotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$quotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   contracts<T extends Prisma.Client$contractsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$contractsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContractPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leads<T extends Prisma.Client$leadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$leadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  subscriptions<T extends Prisma.Client$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1668,6 +1788,30 @@ export type Client$leadsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.LeadScalarFieldEnum | Prisma.LeadScalarFieldEnum[]
+}
+
+/**
+ * Client.subscriptions
+ */
+export type Client$subscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Subscription
+   */
+  select?: Prisma.SubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Subscription
+   */
+  omit?: Prisma.SubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SubscriptionInclude<ExtArgs> | null
+  where?: Prisma.SubscriptionWhereInput
+  orderBy?: Prisma.SubscriptionOrderByWithRelationInput | Prisma.SubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.SubscriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SubscriptionScalarFieldEnum | Prisma.SubscriptionScalarFieldEnum[]
 }
 
 /**

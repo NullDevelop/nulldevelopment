@@ -117,3 +117,8 @@ export type Domain = Prisma.DomainModel
  * 
  */
 export type FinanceEntry = Prisma.FinanceEntryModel
+/**
+ * Model Subscription
+ * 
+ */
+export type Subscription = Prisma.SubscriptionModel

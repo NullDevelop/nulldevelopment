@@ -118,52 +118,53 @@ model Message {
 }
 
 model Client {
-  id        String     @id @default(uuid())
-  name      String
-  email     String?
-  document  String?
-  phone     String?
-  address   String?
-  quotes    Quote[]
-  contracts Contract[]
-  leads     Lead[]
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
+  id            String         @id @default(uuid())
+  name          String
+  email         String?
+  document      String?
+  phone         String?
+  address       String?
+  quotes        Quote[]
+  contracts     Contract[]
+  leads         Lead[]
+  subscriptions Subscription[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
 
   @@map("clients")
 }
 
 model Quote {
-  id             String      @id @default(uuid())
-  number         String      @unique
+  id             String       @id @default(uuid())
+  number         String       @unique
   title          String
-  description    String?     @db.Text
-  status         String      @default("rascunho")
+  description    String?      @db.Text
+  status         String       @default("rascunho")
   clientId       String?
-  client         Client?     @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  client         Client?      @relation(fields: [clientId], references: [id], onDelete: SetNull)
   clientName     String
   clientEmail    String?
   clientPhone    String?
   items          QuoteItem[]
   bonuses        QuoteBonus[]
   contracts      Contract[]
-  hourlyRate     Float       @default(0)
-  discount       Float       @default(0)
-  urgencyFee     Float       @default(0)
-  entryAmount    Float       @default(0)
-  installments   Int         @default(1)
-  totalHours     Float       @default(0)
-  totalValue     Float       @default(0)
-  monthlyTotal   Float       @default(0)
+  hourlyRate     Float        @default(0)
+  discount       Float        @default(0)
+  urgencyFee     Float        @default(0)
+  entryAmount    Float        @default(0)
+  installments   Int          @default(1)
+  totalHours     Float        @default(0)
+  totalValue     Float        @default(0)
+  monthlyTotal   Float        @default(0)
   expirationDate DateTime?
   sentAt         DateTime?
   approvedAt     DateTime?
   signedAt       DateTime?
   signatureHash  String?
   signerName     String?
-  publicToken    String      @unique @default(uuid())
-  createdAt      DateTime    @default(now())
-  updatedAt      DateTime    @updatedAt
+  publicToken    String       @unique @default(uuid())
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
 
   @@index([clientId])
   @@map("quotes")
@@ -392,17 +393,43 @@ model Domain {
 }
 
 model FinanceEntry {
-  id          String   @id @default(uuid())
-  kind        String // gasto | recebimento
-  description String
-  category    String
-  amountCents Int
-  account     String? // conta ou cartão
-  date        DateTime @db.Date
-  monthly     Boolean  @default(false)
-  endsOn      String? // AAAA-MM do último mês de um lançamento fixo
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id             String        @id @default(uuid())
+  kind           String // gasto | recebimento
+  description    String
+  category       String
+  amountCents    Int
+  account        String? // conta ou cartão
+  date           DateTime      @db.Date
+  monthly        Boolean       @default(false)
+  endsOn         String? // AAAA-MM do último mês de um lançamento fixo
+  // Preenchidos quando o recebimento vem de uma mensalidade.
+  subscriptionId String?
+  subscription   Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  dueOn          DateTime?     @db.Date
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
 
+  @@unique([subscriptionId, dueOn])
   @@map("finance_entries")
+}
+
+model Subscription {
+  id          String         @id @default(uuid())
+  clientId    String?
+  client      Client?        @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  clientName  String
+  phone       String?
+  service     String
+  amountCents Int
+  cycle       String // mensal | anual
+  nextDueOn   DateTime       @db.Date
+  dueDay      Int // dia combinado do vencimento
+  endsOn      DateTime?      @db.Date // última cobrança, quando tem duração
+  active      Boolean        @default(true)
+  entries     FinanceEntry[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([clientId])
+  @@map("subscriptions")
 }

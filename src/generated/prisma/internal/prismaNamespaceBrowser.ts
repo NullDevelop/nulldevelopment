@@ -70,7 +70,8 @@ export const ModelName = {
   LeadMessage: 'LeadMessage',
   ImportBatch: 'ImportBatch',
   Domain: 'Domain',
-  FinanceEntry: 'FinanceEntry'
+  FinanceEntry: 'FinanceEntry',
+  Subscription: 'Subscription'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -450,11 +451,32 @@ export const FinanceEntryScalarFieldEnum = {
   date: 'date',
   monthly: 'monthly',
   endsOn: 'endsOn',
+  subscriptionId: 'subscriptionId',
+  dueOn: 'dueOn',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type FinanceEntryScalarFieldEnum = (typeof FinanceEntryScalarFieldEnum)[keyof typeof FinanceEntryScalarFieldEnum]
+
+
+export const SubscriptionScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  clientName: 'clientName',
+  phone: 'phone',
+  service: 'service',
+  amountCents: 'amountCents',
+  cycle: 'cycle',
+  nextDueOn: 'nextDueOn',
+  dueDay: 'dueDay',
+  endsOn: 'endsOn',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SubscriptionScalarFieldEnum = (typeof SubscriptionScalarFieldEnum)[keyof typeof SubscriptionScalarFieldEnum]
 
 
 export const SortOrder = {
