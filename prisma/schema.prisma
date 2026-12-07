@@ -384,3 +384,18 @@ model Domain {
 
   @@map("domains")
 }
+
+model FinanceEntry {
+  id          String   @id @default(uuid())
+  kind        String // gasto | recebimento
+  description String
+  category    String
+  amountCents Int
+  date        DateTime @db.Date
+  monthly     Boolean  @default(false)
+  endsOn      String? // AAAA-MM do último mês de um lançamento fixo
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("finance_entries")
+}

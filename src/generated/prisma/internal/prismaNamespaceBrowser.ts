@@ -69,7 +69,8 @@ export const ModelName = {
   LeadEvent: 'LeadEvent',
   LeadMessage: 'LeadMessage',
   ImportBatch: 'ImportBatch',
-  Domain: 'Domain'
+  Domain: 'Domain',
+  FinanceEntry: 'FinanceEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -431,6 +432,22 @@ export const DomainScalarFieldEnum = {
 } as const
 
 export type DomainScalarFieldEnum = (typeof DomainScalarFieldEnum)[keyof typeof DomainScalarFieldEnum]
+
+
+export const FinanceEntryScalarFieldEnum = {
+  id: 'id',
+  kind: 'kind',
+  description: 'description',
+  category: 'category',
+  amountCents: 'amountCents',
+  date: 'date',
+  monthly: 'monthly',
+  endsOn: 'endsOn',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinanceEntryScalarFieldEnum = (typeof FinanceEntryScalarFieldEnum)[keyof typeof FinanceEntryScalarFieldEnum]
 
 
 export const SortOrder = {

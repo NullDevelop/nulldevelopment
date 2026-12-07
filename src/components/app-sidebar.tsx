@@ -13,6 +13,7 @@ import {
 	Send,
 	Target,
 	Users,
+	Wallet,
 } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -41,6 +42,7 @@ const menuItems = [
 	{ title: 'Orçamentos', icon: Receipt, url: '/dashboard/budgets' },
 	{ title: 'Contratos', icon: FileSignature, url: '/dashboard/contracts' },
 	{ title: 'Domínios', icon: Globe, url: '/dashboard/domains' },
+	{ title: 'Financeiro', icon: Wallet, url: '/dashboard/finance' },
 	{ title: 'Mensagens', icon: Send, url: '/dashboard/messages' },
 	{ title: 'Prospecção', icon: Target, url: '/dashboard/leads' },
 ]

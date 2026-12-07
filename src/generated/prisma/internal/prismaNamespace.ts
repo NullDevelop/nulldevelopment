@@ -415,7 +415,8 @@ export const ModelName = {
   LeadEvent: 'LeadEvent',
   LeadMessage: 'LeadMessage',
   ImportBatch: 'ImportBatch',
-  Domain: 'Domain'
+  Domain: 'Domain',
+  FinanceEntry: 'FinanceEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -431,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "project" | "company" | "message" | "client" | "quote" | "quoteBonus" | "catalogCategory" | "catalogItem" | "quoteItem" | "contract" | "lead" | "leadEvent" | "leadMessage" | "importBatch" | "domain"
+    modelProps: "user" | "session" | "account" | "verification" | "project" | "company" | "message" | "client" | "quote" | "quoteBonus" | "catalogCategory" | "catalogItem" | "quoteItem" | "contract" | "lead" | "leadEvent" | "leadMessage" | "importBatch" | "domain" | "financeEntry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1841,6 +1842,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    FinanceEntry: {
+      payload: Prisma.$FinanceEntryPayload<ExtArgs>
+      fields: Prisma.FinanceEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FinanceEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FinanceEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.FinanceEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FinanceEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceEntryPayload>
+        }
+        findMany: {
+          args: Prisma.FinanceEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceEntryPayload>[]
+        }
+        create: {
+          args: Prisma.FinanceEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceEntryPayload>
+        }
+        createMany: {
+          args: Prisma.FinanceEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FinanceEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.FinanceEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceEntryPayload>
+        }
+        update: {
+          args: Prisma.FinanceEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.FinanceEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FinanceEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FinanceEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.FinanceEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.FinanceEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFinanceEntry>
+        }
+        groupBy: {
+          args: Prisma.FinanceEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FinanceEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FinanceEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FinanceEntryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2225,6 +2300,22 @@ export const DomainScalarFieldEnum = {
 export type DomainScalarFieldEnum = (typeof DomainScalarFieldEnum)[keyof typeof DomainScalarFieldEnum]
 
 
+export const FinanceEntryScalarFieldEnum = {
+  id: 'id',
+  kind: 'kind',
+  description: 'description',
+  category: 'category',
+  amountCents: 'amountCents',
+  date: 'date',
+  monthly: 'monthly',
+  endsOn: 'endsOn',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinanceEntryScalarFieldEnum = (typeof FinanceEntryScalarFieldEnum)[keyof typeof FinanceEntryScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2518,6 +2609,7 @@ export type GlobalOmitConfig = {
   leadMessage?: Prisma.LeadMessageOmit
   importBatch?: Prisma.ImportBatchOmit
   domain?: Prisma.DomainOmit
+  financeEntry?: Prisma.FinanceEntryOmit
 }
 
 /* Types for Logging */

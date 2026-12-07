@@ -136,3 +136,8 @@ export type ImportBatch = Prisma.ImportBatchModel
  * 
  */
 export type Domain = Prisma.DomainModel
+/**
+ * Model FinanceEntry
+ * 
+ */
+export type FinanceEntry = Prisma.FinanceEntryModel
