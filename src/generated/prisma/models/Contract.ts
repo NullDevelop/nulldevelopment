@@ -42,11 +42,17 @@ export type ContractMinAggregateOutputType = {
   clientId: string | null
   clientName: string | null
   clientEmail: string | null
+  clientDocument: string | null
+  clientAddress: string | null
   quoteId: string | null
   objectClause: string | null
   timelineClause: string | null
   paymentClause: string | null
   ipClause: string | null
+  warrantyClause: string | null
+  lateClause: string | null
+  terminationClause: string | null
+  forumClause: string | null
   totalValue: number | null
   startDate: Date | null
   endDate: Date | null
@@ -73,11 +79,17 @@ export type ContractMaxAggregateOutputType = {
   clientId: string | null
   clientName: string | null
   clientEmail: string | null
+  clientDocument: string | null
+  clientAddress: string | null
   quoteId: string | null
   objectClause: string | null
   timelineClause: string | null
   paymentClause: string | null
   ipClause: string | null
+  warrantyClause: string | null
+  lateClause: string | null
+  terminationClause: string | null
+  forumClause: string | null
   totalValue: number | null
   startDate: Date | null
   endDate: Date | null
@@ -104,11 +116,17 @@ export type ContractCountAggregateOutputType = {
   clientId: number
   clientName: number
   clientEmail: number
+  clientDocument: number
+  clientAddress: number
   quoteId: number
   objectClause: number
   timelineClause: number
   paymentClause: number
   ipClause: number
+  warrantyClause: number
+  lateClause: number
+  terminationClause: number
+  forumClause: number
   totalValue: number
   startDate: number
   endDate: number
@@ -145,11 +163,17 @@ export type ContractMinAggregateInputType = {
   clientId?: true
   clientName?: true
   clientEmail?: true
+  clientDocument?: true
+  clientAddress?: true
   quoteId?: true
   objectClause?: true
   timelineClause?: true
   paymentClause?: true
   ipClause?: true
+  warrantyClause?: true
+  lateClause?: true
+  terminationClause?: true
+  forumClause?: true
   totalValue?: true
   startDate?: true
   endDate?: true
@@ -176,11 +200,17 @@ export type ContractMaxAggregateInputType = {
   clientId?: true
   clientName?: true
   clientEmail?: true
+  clientDocument?: true
+  clientAddress?: true
   quoteId?: true
   objectClause?: true
   timelineClause?: true
   paymentClause?: true
   ipClause?: true
+  warrantyClause?: true
+  lateClause?: true
+  terminationClause?: true
+  forumClause?: true
   totalValue?: true
   startDate?: true
   endDate?: true
@@ -207,11 +237,17 @@ export type ContractCountAggregateInputType = {
   clientId?: true
   clientName?: true
   clientEmail?: true
+  clientDocument?: true
+  clientAddress?: true
   quoteId?: true
   objectClause?: true
   timelineClause?: true
   paymentClause?: true
   ipClause?: true
+  warrantyClause?: true
+  lateClause?: true
+  terminationClause?: true
+  forumClause?: true
   totalValue?: true
   startDate?: true
   endDate?: true
@@ -325,11 +361,17 @@ export type ContractGroupByOutputType = {
   clientId: string | null
   clientName: string
   clientEmail: string | null
+  clientDocument: string | null
+  clientAddress: string | null
   quoteId: string | null
   objectClause: string | null
   timelineClause: string | null
   paymentClause: string | null
   ipClause: string | null
+  warrantyClause: string | null
+  lateClause: string | null
+  terminationClause: string | null
+  forumClause: string | null
   totalValue: number
   startDate: Date | null
   endDate: Date | null
@@ -379,11 +421,17 @@ export type ContractWhereInput = {
   clientId?: Prisma.StringNullableFilter<"Contract"> | string | null
   clientName?: Prisma.StringFilter<"Contract"> | string
   clientEmail?: Prisma.StringNullableFilter<"Contract"> | string | null
+  clientDocument?: Prisma.StringNullableFilter<"Contract"> | string | null
+  clientAddress?: Prisma.StringNullableFilter<"Contract"> | string | null
   quoteId?: Prisma.StringNullableFilter<"Contract"> | string | null
   objectClause?: Prisma.StringNullableFilter<"Contract"> | string | null
   timelineClause?: Prisma.StringNullableFilter<"Contract"> | string | null
   paymentClause?: Prisma.StringNullableFilter<"Contract"> | string | null
   ipClause?: Prisma.StringNullableFilter<"Contract"> | string | null
+  warrantyClause?: Prisma.StringNullableFilter<"Contract"> | string | null
+  lateClause?: Prisma.StringNullableFilter<"Contract"> | string | null
+  terminationClause?: Prisma.StringNullableFilter<"Contract"> | string | null
+  forumClause?: Prisma.StringNullableFilter<"Contract"> | string | null
   totalValue?: Prisma.FloatFilter<"Contract"> | number
   startDate?: Prisma.DateTimeNullableFilter<"Contract"> | Date | string | null
   endDate?: Prisma.DateTimeNullableFilter<"Contract"> | Date | string | null
@@ -412,11 +460,17 @@ export type ContractOrderByWithRelationInput = {
   clientId?: Prisma.SortOrderInput | Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientDocument?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   quoteId?: Prisma.SortOrderInput | Prisma.SortOrder
   objectClause?: Prisma.SortOrderInput | Prisma.SortOrder
   timelineClause?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentClause?: Prisma.SortOrderInput | Prisma.SortOrder
   ipClause?: Prisma.SortOrderInput | Prisma.SortOrder
+  warrantyClause?: Prisma.SortOrderInput | Prisma.SortOrder
+  lateClause?: Prisma.SortOrderInput | Prisma.SortOrder
+  terminationClause?: Prisma.SortOrderInput | Prisma.SortOrder
+  forumClause?: Prisma.SortOrderInput | Prisma.SortOrder
   totalValue?: Prisma.SortOrder
   startDate?: Prisma.SortOrderInput | Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -449,11 +503,17 @@ export type ContractWhereUniqueInput = Prisma.AtLeast<{
   clientId?: Prisma.StringNullableFilter<"Contract"> | string | null
   clientName?: Prisma.StringFilter<"Contract"> | string
   clientEmail?: Prisma.StringNullableFilter<"Contract"> | string | null
+  clientDocument?: Prisma.StringNullableFilter<"Contract"> | string | null
+  clientAddress?: Prisma.StringNullableFilter<"Contract"> | string | null
   quoteId?: Prisma.StringNullableFilter<"Contract"> | string | null
   objectClause?: Prisma.StringNullableFilter<"Contract"> | string | null
   timelineClause?: Prisma.StringNullableFilter<"Contract"> | string | null
   paymentClause?: Prisma.StringNullableFilter<"Contract"> | string | null
   ipClause?: Prisma.StringNullableFilter<"Contract"> | string | null
+  warrantyClause?: Prisma.StringNullableFilter<"Contract"> | string | null
+  lateClause?: Prisma.StringNullableFilter<"Contract"> | string | null
+  terminationClause?: Prisma.StringNullableFilter<"Contract"> | string | null
+  forumClause?: Prisma.StringNullableFilter<"Contract"> | string | null
   totalValue?: Prisma.FloatFilter<"Contract"> | number
   startDate?: Prisma.DateTimeNullableFilter<"Contract"> | Date | string | null
   endDate?: Prisma.DateTimeNullableFilter<"Contract"> | Date | string | null
@@ -481,11 +541,17 @@ export type ContractOrderByWithAggregationInput = {
   clientId?: Prisma.SortOrderInput | Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientDocument?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   quoteId?: Prisma.SortOrderInput | Prisma.SortOrder
   objectClause?: Prisma.SortOrderInput | Prisma.SortOrder
   timelineClause?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentClause?: Prisma.SortOrderInput | Prisma.SortOrder
   ipClause?: Prisma.SortOrderInput | Prisma.SortOrder
+  warrantyClause?: Prisma.SortOrderInput | Prisma.SortOrder
+  lateClause?: Prisma.SortOrderInput | Prisma.SortOrder
+  terminationClause?: Prisma.SortOrderInput | Prisma.SortOrder
+  forumClause?: Prisma.SortOrderInput | Prisma.SortOrder
   totalValue?: Prisma.SortOrder
   startDate?: Prisma.SortOrderInput | Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -520,11 +586,17 @@ export type ContractScalarWhereWithAggregatesInput = {
   clientId?: Prisma.StringNullableWithAggregatesFilter<"Contract"> | string | null
   clientName?: Prisma.StringWithAggregatesFilter<"Contract"> | string
   clientEmail?: Prisma.StringNullableWithAggregatesFilter<"Contract"> | string | null
+  clientDocument?: Prisma.StringNullableWithAggregatesFilter<"Contract"> | string | null
+  clientAddress?: Prisma.StringNullableWithAggregatesFilter<"Contract"> | string | null
   quoteId?: Prisma.StringNullableWithAggregatesFilter<"Contract"> | string | null
   objectClause?: Prisma.StringNullableWithAggregatesFilter<"Contract"> | string | null
   timelineClause?: Prisma.StringNullableWithAggregatesFilter<"Contract"> | string | null
   paymentClause?: Prisma.StringNullableWithAggregatesFilter<"Contract"> | string | null
   ipClause?: Prisma.StringNullableWithAggregatesFilter<"Contract"> | string | null
+  warrantyClause?: Prisma.StringNullableWithAggregatesFilter<"Contract"> | string | null
+  lateClause?: Prisma.StringNullableWithAggregatesFilter<"Contract"> | string | null
+  terminationClause?: Prisma.StringNullableWithAggregatesFilter<"Contract"> | string | null
+  forumClause?: Prisma.StringNullableWithAggregatesFilter<"Contract"> | string | null
   totalValue?: Prisma.FloatWithAggregatesFilter<"Contract"> | number
   startDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Contract"> | Date | string | null
   endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Contract"> | Date | string | null
@@ -550,10 +622,16 @@ export type ContractCreateInput = {
   status?: string
   clientName: string
   clientEmail?: string | null
+  clientDocument?: string | null
+  clientAddress?: string | null
   objectClause?: string | null
   timelineClause?: string | null
   paymentClause?: string | null
   ipClause?: string | null
+  warrantyClause?: string | null
+  lateClause?: string | null
+  terminationClause?: string | null
+  forumClause?: string | null
   totalValue?: number
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -582,11 +660,17 @@ export type ContractUncheckedCreateInput = {
   clientId?: string | null
   clientName: string
   clientEmail?: string | null
+  clientDocument?: string | null
+  clientAddress?: string | null
   quoteId?: string | null
   objectClause?: string | null
   timelineClause?: string | null
   paymentClause?: string | null
   ipClause?: string | null
+  warrantyClause?: string | null
+  lateClause?: string | null
+  terminationClause?: string | null
+  forumClause?: string | null
   totalValue?: number
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -612,10 +696,16 @@ export type ContractUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientDocument?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timelineClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lateClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminationClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forumClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalValue?: Prisma.FloatFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -644,11 +734,17 @@ export type ContractUncheckedUpdateInput = {
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientDocument?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quoteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timelineClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lateClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminationClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forumClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalValue?: Prisma.FloatFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -675,11 +771,17 @@ export type ContractCreateManyInput = {
   clientId?: string | null
   clientName: string
   clientEmail?: string | null
+  clientDocument?: string | null
+  clientAddress?: string | null
   quoteId?: string | null
   objectClause?: string | null
   timelineClause?: string | null
   paymentClause?: string | null
   ipClause?: string | null
+  warrantyClause?: string | null
+  lateClause?: string | null
+  terminationClause?: string | null
+  forumClause?: string | null
   totalValue?: number
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -705,10 +807,16 @@ export type ContractUpdateManyMutationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientDocument?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timelineClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lateClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminationClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forumClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalValue?: Prisma.FloatFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -735,11 +843,17 @@ export type ContractUncheckedUpdateManyInput = {
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientDocument?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quoteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timelineClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lateClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminationClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forumClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalValue?: Prisma.FloatFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -776,11 +890,17 @@ export type ContractCountOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientEmail?: Prisma.SortOrder
+  clientDocument?: Prisma.SortOrder
+  clientAddress?: Prisma.SortOrder
   quoteId?: Prisma.SortOrder
   objectClause?: Prisma.SortOrder
   timelineClause?: Prisma.SortOrder
   paymentClause?: Prisma.SortOrder
   ipClause?: Prisma.SortOrder
+  warrantyClause?: Prisma.SortOrder
+  lateClause?: Prisma.SortOrder
+  terminationClause?: Prisma.SortOrder
+  forumClause?: Prisma.SortOrder
   totalValue?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
@@ -811,11 +931,17 @@ export type ContractMaxOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientEmail?: Prisma.SortOrder
+  clientDocument?: Prisma.SortOrder
+  clientAddress?: Prisma.SortOrder
   quoteId?: Prisma.SortOrder
   objectClause?: Prisma.SortOrder
   timelineClause?: Prisma.SortOrder
   paymentClause?: Prisma.SortOrder
   ipClause?: Prisma.SortOrder
+  warrantyClause?: Prisma.SortOrder
+  lateClause?: Prisma.SortOrder
+  terminationClause?: Prisma.SortOrder
+  forumClause?: Prisma.SortOrder
   totalValue?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
@@ -842,11 +968,17 @@ export type ContractMinOrderByAggregateInput = {
   clientId?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
   clientEmail?: Prisma.SortOrder
+  clientDocument?: Prisma.SortOrder
+  clientAddress?: Prisma.SortOrder
   quoteId?: Prisma.SortOrder
   objectClause?: Prisma.SortOrder
   timelineClause?: Prisma.SortOrder
   paymentClause?: Prisma.SortOrder
   ipClause?: Prisma.SortOrder
+  warrantyClause?: Prisma.SortOrder
+  lateClause?: Prisma.SortOrder
+  terminationClause?: Prisma.SortOrder
+  forumClause?: Prisma.SortOrder
   totalValue?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
@@ -960,10 +1092,16 @@ export type ContractCreateWithoutClientInput = {
   status?: string
   clientName: string
   clientEmail?: string | null
+  clientDocument?: string | null
+  clientAddress?: string | null
   objectClause?: string | null
   timelineClause?: string | null
   paymentClause?: string | null
   ipClause?: string | null
+  warrantyClause?: string | null
+  lateClause?: string | null
+  terminationClause?: string | null
+  forumClause?: string | null
   totalValue?: number
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -990,11 +1128,17 @@ export type ContractUncheckedCreateWithoutClientInput = {
   status?: string
   clientName: string
   clientEmail?: string | null
+  clientDocument?: string | null
+  clientAddress?: string | null
   quoteId?: string | null
   objectClause?: string | null
   timelineClause?: string | null
   paymentClause?: string | null
   ipClause?: string | null
+  warrantyClause?: string | null
+  lateClause?: string | null
+  terminationClause?: string | null
+  forumClause?: string | null
   totalValue?: number
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1050,11 +1194,17 @@ export type ContractScalarWhereInput = {
   clientId?: Prisma.StringNullableFilter<"Contract"> | string | null
   clientName?: Prisma.StringFilter<"Contract"> | string
   clientEmail?: Prisma.StringNullableFilter<"Contract"> | string | null
+  clientDocument?: Prisma.StringNullableFilter<"Contract"> | string | null
+  clientAddress?: Prisma.StringNullableFilter<"Contract"> | string | null
   quoteId?: Prisma.StringNullableFilter<"Contract"> | string | null
   objectClause?: Prisma.StringNullableFilter<"Contract"> | string | null
   timelineClause?: Prisma.StringNullableFilter<"Contract"> | string | null
   paymentClause?: Prisma.StringNullableFilter<"Contract"> | string | null
   ipClause?: Prisma.StringNullableFilter<"Contract"> | string | null
+  warrantyClause?: Prisma.StringNullableFilter<"Contract"> | string | null
+  lateClause?: Prisma.StringNullableFilter<"Contract"> | string | null
+  terminationClause?: Prisma.StringNullableFilter<"Contract"> | string | null
+  forumClause?: Prisma.StringNullableFilter<"Contract"> | string | null
   totalValue?: Prisma.FloatFilter<"Contract"> | number
   startDate?: Prisma.DateTimeNullableFilter<"Contract"> | Date | string | null
   endDate?: Prisma.DateTimeNullableFilter<"Contract"> | Date | string | null
@@ -1080,10 +1230,16 @@ export type ContractCreateWithoutQuoteInput = {
   status?: string
   clientName: string
   clientEmail?: string | null
+  clientDocument?: string | null
+  clientAddress?: string | null
   objectClause?: string | null
   timelineClause?: string | null
   paymentClause?: string | null
   ipClause?: string | null
+  warrantyClause?: string | null
+  lateClause?: string | null
+  terminationClause?: string | null
+  forumClause?: string | null
   totalValue?: number
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1111,10 +1267,16 @@ export type ContractUncheckedCreateWithoutQuoteInput = {
   clientId?: string | null
   clientName: string
   clientEmail?: string | null
+  clientDocument?: string | null
+  clientAddress?: string | null
   objectClause?: string | null
   timelineClause?: string | null
   paymentClause?: string | null
   ipClause?: string | null
+  warrantyClause?: string | null
+  lateClause?: string | null
+  terminationClause?: string | null
+  forumClause?: string | null
   totalValue?: number
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1166,11 +1328,17 @@ export type ContractCreateManyClientInput = {
   status?: string
   clientName: string
   clientEmail?: string | null
+  clientDocument?: string | null
+  clientAddress?: string | null
   quoteId?: string | null
   objectClause?: string | null
   timelineClause?: string | null
   paymentClause?: string | null
   ipClause?: string | null
+  warrantyClause?: string | null
+  lateClause?: string | null
+  terminationClause?: string | null
+  forumClause?: string | null
   totalValue?: number
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1196,10 +1364,16 @@ export type ContractUpdateWithoutClientInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientDocument?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timelineClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lateClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminationClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forumClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalValue?: Prisma.FloatFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1226,11 +1400,17 @@ export type ContractUncheckedUpdateWithoutClientInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientDocument?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quoteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timelineClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lateClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminationClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forumClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalValue?: Prisma.FloatFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1256,11 +1436,17 @@ export type ContractUncheckedUpdateManyWithoutClientInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientDocument?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quoteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timelineClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lateClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminationClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forumClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalValue?: Prisma.FloatFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1287,10 +1473,16 @@ export type ContractCreateManyQuoteInput = {
   clientId?: string | null
   clientName: string
   clientEmail?: string | null
+  clientDocument?: string | null
+  clientAddress?: string | null
   objectClause?: string | null
   timelineClause?: string | null
   paymentClause?: string | null
   ipClause?: string | null
+  warrantyClause?: string | null
+  lateClause?: string | null
+  terminationClause?: string | null
+  forumClause?: string | null
   totalValue?: number
   startDate?: Date | string | null
   endDate?: Date | string | null
@@ -1316,10 +1508,16 @@ export type ContractUpdateWithoutQuoteInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientDocument?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timelineClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lateClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminationClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forumClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalValue?: Prisma.FloatFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1347,10 +1545,16 @@ export type ContractUncheckedUpdateWithoutQuoteInput = {
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientDocument?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timelineClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lateClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminationClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forumClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalValue?: Prisma.FloatFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1377,10 +1581,16 @@ export type ContractUncheckedUpdateManyWithoutQuoteInput = {
   clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientName?: Prisma.StringFieldUpdateOperationsInput | string
   clientEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientDocument?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   objectClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timelineClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lateClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminationClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forumClause?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   totalValue?: Prisma.FloatFieldUpdateOperationsInput | number
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1409,11 +1619,17 @@ export type ContractSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   clientId?: boolean
   clientName?: boolean
   clientEmail?: boolean
+  clientDocument?: boolean
+  clientAddress?: boolean
   quoteId?: boolean
   objectClause?: boolean
   timelineClause?: boolean
   paymentClause?: boolean
   ipClause?: boolean
+  warrantyClause?: boolean
+  lateClause?: boolean
+  terminationClause?: boolean
+  forumClause?: boolean
   totalValue?: boolean
   startDate?: boolean
   endDate?: boolean
@@ -1442,11 +1658,17 @@ export type ContractSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   clientId?: boolean
   clientName?: boolean
   clientEmail?: boolean
+  clientDocument?: boolean
+  clientAddress?: boolean
   quoteId?: boolean
   objectClause?: boolean
   timelineClause?: boolean
   paymentClause?: boolean
   ipClause?: boolean
+  warrantyClause?: boolean
+  lateClause?: boolean
+  terminationClause?: boolean
+  forumClause?: boolean
   totalValue?: boolean
   startDate?: boolean
   endDate?: boolean
@@ -1475,11 +1697,17 @@ export type ContractSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   clientId?: boolean
   clientName?: boolean
   clientEmail?: boolean
+  clientDocument?: boolean
+  clientAddress?: boolean
   quoteId?: boolean
   objectClause?: boolean
   timelineClause?: boolean
   paymentClause?: boolean
   ipClause?: boolean
+  warrantyClause?: boolean
+  lateClause?: boolean
+  terminationClause?: boolean
+  forumClause?: boolean
   totalValue?: boolean
   startDate?: boolean
   endDate?: boolean
@@ -1508,11 +1736,17 @@ export type ContractSelectScalar = {
   clientId?: boolean
   clientName?: boolean
   clientEmail?: boolean
+  clientDocument?: boolean
+  clientAddress?: boolean
   quoteId?: boolean
   objectClause?: boolean
   timelineClause?: boolean
   paymentClause?: boolean
   ipClause?: boolean
+  warrantyClause?: boolean
+  lateClause?: boolean
+  terminationClause?: boolean
+  forumClause?: boolean
   totalValue?: boolean
   startDate?: boolean
   endDate?: boolean
@@ -1531,7 +1765,7 @@ export type ContractSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ContractOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "title" | "status" | "clientId" | "clientName" | "clientEmail" | "quoteId" | "objectClause" | "timelineClause" | "paymentClause" | "ipClause" | "totalValue" | "startDate" | "endDate" | "providerSigned" | "providerSignedAt" | "providerSignerName" | "providerSignatureHash" | "clientSigned" | "clientSignedAt" | "clientSignerName" | "clientSignatureHash" | "sentAt" | "expiresAt" | "publicToken" | "createdAt" | "updatedAt", ExtArgs["result"]["contract"]>
+export type ContractOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "title" | "status" | "clientId" | "clientName" | "clientEmail" | "clientDocument" | "clientAddress" | "quoteId" | "objectClause" | "timelineClause" | "paymentClause" | "ipClause" | "warrantyClause" | "lateClause" | "terminationClause" | "forumClause" | "totalValue" | "startDate" | "endDate" | "providerSigned" | "providerSignedAt" | "providerSignerName" | "providerSignatureHash" | "clientSigned" | "clientSignedAt" | "clientSignerName" | "clientSignatureHash" | "sentAt" | "expiresAt" | "publicToken" | "createdAt" | "updatedAt", ExtArgs["result"]["contract"]>
 export type ContractInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.Contract$clientArgs<ExtArgs>
   quote?: boolean | Prisma.Contract$quoteArgs<ExtArgs>
@@ -1559,11 +1793,17 @@ export type $ContractPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     clientId: string | null
     clientName: string
     clientEmail: string | null
+    clientDocument: string | null
+    clientAddress: string | null
     quoteId: string | null
     objectClause: string | null
     timelineClause: string | null
     paymentClause: string | null
     ipClause: string | null
+    warrantyClause: string | null
+    lateClause: string | null
+    terminationClause: string | null
+    forumClause: string | null
     totalValue: number
     startDate: Date | null
     endDate: Date | null
@@ -2012,11 +2252,17 @@ export interface ContractFieldRefs {
   readonly clientId: Prisma.FieldRef<"Contract", 'String'>
   readonly clientName: Prisma.FieldRef<"Contract", 'String'>
   readonly clientEmail: Prisma.FieldRef<"Contract", 'String'>
+  readonly clientDocument: Prisma.FieldRef<"Contract", 'String'>
+  readonly clientAddress: Prisma.FieldRef<"Contract", 'String'>
   readonly quoteId: Prisma.FieldRef<"Contract", 'String'>
   readonly objectClause: Prisma.FieldRef<"Contract", 'String'>
   readonly timelineClause: Prisma.FieldRef<"Contract", 'String'>
   readonly paymentClause: Prisma.FieldRef<"Contract", 'String'>
   readonly ipClause: Prisma.FieldRef<"Contract", 'String'>
+  readonly warrantyClause: Prisma.FieldRef<"Contract", 'String'>
+  readonly lateClause: Prisma.FieldRef<"Contract", 'String'>
+  readonly terminationClause: Prisma.FieldRef<"Contract", 'String'>
+  readonly forumClause: Prisma.FieldRef<"Contract", 'String'>
   readonly totalValue: Prisma.FieldRef<"Contract", 'Float'>
   readonly startDate: Prisma.FieldRef<"Contract", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"Contract", 'DateTime'>

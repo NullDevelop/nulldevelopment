@@ -24,6 +24,7 @@ import {
 	formatDate,
 } from '@/lib/billing-format'
 import { company } from '@/lib/company'
+import { clauseSections } from '@/lib/contract-clauses'
 import {
 	deleteContract,
 	setContractStatus,
@@ -67,12 +68,10 @@ export function ContractDetail({ contract }: { contract: ContractDetailData }) {
 		})
 	}
 
-	const clauses = [
-		{ label: 'Objeto', value: contract.objectClause },
-		{ label: 'Prazo', value: contract.timelineClause },
-		{ label: 'Pagamento', value: contract.paymentClause },
-		{ label: 'Propriedade intelectual', value: contract.ipClause },
-	]
+	const clauses = clauseSections.map(([key, label]) => ({
+		label,
+		value: contract[key],
+	}))
 
 	return (
 		<div className="flex flex-col gap-6">
@@ -150,6 +149,12 @@ export function ContractDetail({ contract }: { contract: ContractDetailData }) {
 						</p>
 						<p className="font-mono text-xs text-foreground/50">
 							{contract.clientEmail ?? '—'}
+						</p>
+						<p className="font-mono text-xs text-foreground/50">
+							{contract.clientDocument ?? 'CPF/CNPJ não informado'}
+						</p>
+						<p className="font-mono text-xs text-foreground/50">
+							{contract.clientAddress ?? 'Endereço não informado'}
 						</p>
 					</div>
 					<div>

@@ -17,6 +17,7 @@ import {
 	formatDate,
 } from '@/lib/billing-format'
 import { company } from '@/lib/company'
+import { clauseSections } from '@/lib/contract-clauses'
 import { signContractByToken } from '../../../_actions/public-billing'
 
 interface ContractData {
@@ -25,10 +26,16 @@ interface ContractData {
 	status: string
 	clientName: string
 	clientEmail: string | null
+	clientDocument: string | null
+	clientAddress: string | null
 	objectClause: string | null
 	timelineClause: string | null
 	paymentClause: string | null
 	ipClause: string | null
+	warrantyClause: string | null
+	lateClause: string | null
+	terminationClause: string | null
+	forumClause: string | null
 	totalValue: number
 	startDate: string | null
 	endDate: string | null
@@ -40,13 +47,6 @@ interface ContractData {
 	clientSignerName: string | null
 	clientSignatureHash: string | null
 }
-
-const clauses: Array<[string, keyof ContractData]> = [
-	['Objeto', 'objectClause'],
-	['Prazo', 'timelineClause'],
-	['Pagamento', 'paymentClause'],
-	['Propriedade intelectual', 'ipClause'],
-]
 
 export function ContractPublicView({
 	token,
@@ -122,11 +122,21 @@ export function ContractPublicView({
 							<p className="text-sm text-foreground/50">
 								{contract.clientEmail ?? '—'}
 							</p>
+							{contract.clientDocument && (
+								<p className="text-sm text-foreground/50">
+									CPF/CNPJ {contract.clientDocument}
+								</p>
+							)}
+							{contract.clientAddress && (
+								<p className="text-sm text-foreground/50">
+									{contract.clientAddress}
+								</p>
+							)}
 						</div>
 					</div>
 
 					<div className="mt-6 space-y-6">
-						{clauses.map(([title, key]) => {
+						{clauseSections.map(([key, title]) => {
 							const text = contract[key]
 							return typeof text === 'string' && text ? (
 								<div key={key}>

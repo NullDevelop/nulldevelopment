@@ -241,12 +241,18 @@ model Contract {
   client                Client?   @relation(fields: [clientId], references: [id], onDelete: SetNull)
   clientName            String
   clientEmail           String?
+  clientDocument        String?
+  clientAddress         String?
   quoteId               String?
   quote                 Quote?    @relation(fields: [quoteId], references: [id], onDelete: SetNull)
   objectClause          String?   @db.Text
   timelineClause        String?   @db.Text
   paymentClause         String?   @db.Text
   ipClause              String?   @db.Text
+  warrantyClause        String?   @db.Text
+  lateClause            String?   @db.Text
+  terminationClause     String?   @db.Text
+  forumClause           String?   @db.Text
   totalValue            Float     @default(0)
   startDate             DateTime?
   endDate               DateTime?

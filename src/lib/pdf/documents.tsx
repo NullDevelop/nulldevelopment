@@ -13,6 +13,7 @@ import {
 	formatDate,
 } from '@/lib/billing-format'
 import { company, companyAddress } from '@/lib/company'
+import { clauseSections } from '../contract-clauses'
 import { N3_MARK_DATA_URI } from './brand-mark'
 
 const COPPER = '#C97855'
@@ -81,6 +82,7 @@ const styles = StyleSheet.create({
 		fontSize: 21,
 		fontWeight: 700,
 		letterSpacing: -0.6,
+		lineHeight: 1.3,
 		marginBottom: 4,
 	},
 	subtitle: { fontSize: 9, color: MUTED, marginBottom: 20 },
@@ -160,13 +162,8 @@ const styles = StyleSheet.create({
 	totalLabel: { fontSize: 8, color: IVORY, textTransform: 'uppercase' },
 	totalValue: { fontSize: 13, fontWeight: 700, color: IVORY },
 	clause: { marginBottom: 14 },
-	clauseText: {
-		backgroundColor: SOFT,
-		borderRadius: 3,
-		padding: 10,
-		fontSize: 9,
-		color: '#4B5563',
-	},
+	clauseBox: { backgroundColor: SOFT, borderRadius: 3, padding: 10 },
+	clauseText: { fontSize: 9, color: '#4B5563' },
 	signatures: {
 		flexDirection: 'row',
 		justifyContent: 'space-between',
@@ -245,10 +242,16 @@ export interface PdfContract {
 	status: string
 	clientName: string
 	clientEmail?: string | null
+	clientDocument?: string | null
+	clientAddress?: string | null
 	objectClause?: string | null
 	timelineClause?: string | null
 	paymentClause?: string | null
 	ipClause?: string | null
+	warrantyClause?: string | null
+	lateClause?: string | null
+	terminationClause?: string | null
+	forumClause?: string | null
 	totalValue: number
 	startDate?: Date | string | null
 	endDate?: Date | string | null
@@ -463,21 +466,46 @@ export function QuotePdf({ quote }: { quote: PdfQuote }) {
 	)
 }
 
-export function ContractPdf({ contract }: { contract: PdfContract }) {
-	const clauses = [
-		['Objeto', contract.objectClause],
-		['Prazo', contract.timelineClause],
-		['Pagamento', contract.paymentClause],
-		['Propriedade intelectual', contract.ipClause],
-	] as const
+// Cláusulas curtas vão inteiras para a página seguinte; só as maiores que isso
+// podem ser divididas, e sempre entre linhas.
+const MAX_UNSPLIT_LINES = 30
 
+function Clause({ title, text }: { title: string; text: string }) {
+	const lines = text.split(/\r?\n/)
+	const printed = lines.reduce(
+		(total, line) => total + Math.max(1, Math.ceil(line.length / 110)),
+		0,
+	)
+
+	return (
+		<View style={styles.clause} wrap={printed > MAX_UNSPLIT_LINES}>
+			<Text style={styles.sectionTitle} minPresenceAhead={60}>
+				{title}
+			</Text>
+			<View style={styles.clauseBox}>
+				{lines.map((line, index) => (
+					// biome-ignore lint/suspicious/noArrayIndexKey: linhas fixas de um texto
+					<Text key={index} style={styles.clauseText}>
+						{line || ' '}
+					</Text>
+				))}
+			</View>
+		</View>
+	)
+}
+
+export function ContractPdf({ contract }: { contract: PdfContract }) {
 	return (
 		<Document>
 			<Page size="A4" style={styles.page}>
 				<Header label="Contrato" reference={contract.number} />
 				<Text style={styles.title}>{contract.title}</Text>
 				<Text style={styles.subtitle}>
-					{formatDate(contract.startDate)} a {formatDate(contract.endDate)}
+					{contract.startDate
+						? contract.endDate
+							? `${formatDate(contract.startDate)} a ${formatDate(contract.endDate)}`
+							: `Início em ${formatDate(contract.startDate)}`
+						: ' '}
 				</Text>
 
 				<View style={styles.row}>
@@ -494,26 +522,31 @@ export function ContractPdf({ contract }: { contract: PdfContract }) {
 						<Text style={styles.label}>Contratante</Text>
 						<Text style={styles.value}>{contract.clientName}</Text>
 						<Text style={styles.subValue}>{contract.clientEmail ?? '—'}</Text>
+						{contract.clientDocument ? (
+							<Text style={styles.subValue}>
+								CPF/CNPJ {contract.clientDocument}
+							</Text>
+						) : null}
+						{contract.clientAddress ? (
+							<Text style={styles.subValue}>{contract.clientAddress}</Text>
+						) : null}
 					</View>
 				</View>
 
-				{clauses.map(([title, text]) =>
-					text ? (
-						<View key={title} style={styles.clause}>
-							<Text style={styles.sectionTitle}>{title}</Text>
-							<Text style={styles.clauseText}>{text}</Text>
-						</View>
+				{clauseSections.map(([key, title]) =>
+					contract[key] ? (
+						<Clause key={title} title={title} text={contract[key]} />
 					) : null,
 				)}
 
-				<View style={styles.totalRow}>
+				<View style={styles.totalRow} wrap={false}>
 					<Text style={styles.totalLabel}>Valor total</Text>
 					<Text style={styles.totalValue}>
 						{formatCurrency(contract.totalValue)}
 					</Text>
 				</View>
 
-				<View style={styles.signatures}>
+				<View style={styles.signatures} wrap={false}>
 					<View style={styles.signature}>
 						<Text style={styles.signatureRole}>Contratado</Text>
 						<View style={styles.signatureLine} />

@@ -17,6 +17,12 @@ import {
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import {
+	clauseSections,
+	DEADLINE_PLACEHOLDER,
+	ipClauses,
+} from '@/lib/contract-clauses'
+import { todayInSaoPaulo } from '@/lib/domains'
+import {
 	type ContractInput,
 	createContract,
 	updateContract,
@@ -26,28 +32,16 @@ import type {
 	ContractFormOptions,
 } from '../_data-access/get-contracts'
 
-const clauses = [
-	{
-		key: 'objectClause' as const,
-		label: 'Cláusula de objeto',
-		placeholder: 'Descreva o objeto do contrato',
-	},
-	{
-		key: 'timelineClause' as const,
-		label: 'Cláusula de prazo',
-		placeholder: 'Descreva os prazos de execução',
-	},
-	{
-		key: 'paymentClause' as const,
-		label: 'Cláusula de pagamento',
-		placeholder: 'Descreva valores e condições de pagamento',
-	},
-	{
-		key: 'ipClause' as const,
-		label: 'Propriedade intelectual',
-		placeholder: 'Descreva a transferência de direitos',
-	},
-]
+const placeholders: Record<(typeof clauseSections)[number][0], string> = {
+	objectClause: 'Descreva o objeto do contrato',
+	timelineClause: 'Descreva os prazos de execução',
+	paymentClause: 'Descreva valores e condições de pagamento',
+	ipClause: 'Descreva a quem pertence o código',
+	warrantyClause: 'Descreva a garantia',
+	lateClause: 'Descreva multa, juros e suspensão por atraso',
+	terminationClause: 'Descreva como o contrato pode ser encerrado',
+	forumClause: 'Informe o foro',
+}
 
 export function ContractForm({
 	clients,
@@ -71,15 +65,26 @@ export function ContractForm({
 		title: contract?.title ?? '',
 		clientName: contract?.clientName || linkedClient?.name || '',
 		clientEmail: contract?.clientEmail || linkedClient?.email || '',
+		clientDocument: contract?.clientDocument || linkedClient?.document || '',
+		clientAddress: contract?.clientAddress || linkedClient?.address || '',
 		quoteId: contract?.quoteId ?? '',
 		objectClause: contract?.objectClause ?? '',
 		timelineClause: contract?.timelineClause ?? '',
 		paymentClause: contract?.paymentClause ?? '',
 		ipClause: contract?.ipClause ?? '',
+		warrantyClause: contract?.warrantyClause ?? '',
+		lateClause: contract?.lateClause ?? '',
+		terminationClause: contract?.terminationClause ?? '',
+		forumClause: contract?.forumClause ?? '',
 		totalValue: String(contract?.totalValue ?? 0),
 		startDate: contract?.startDate?.slice(0, 10) ?? '',
 		endDate: contract?.endDate?.slice(0, 10) ?? '',
 	})
+
+	const ipMode =
+		Object.entries(ipClauses).find(
+			([, text]) => text === values.ipClause,
+		)?.[0] ?? 'personalizada'
 
 	function setField(key: keyof typeof values, value: string) {
 		setValues((current) => ({ ...current, [key]: value }))
@@ -87,27 +92,54 @@ export function ContractForm({
 
 	function handleClientChange(value: string) {
 		setClientMode(value)
-		if (value === 'manual') {
-			setField('clientName', '')
-			setField('clientEmail', '')
-			return
-		}
 		const client = clients.find((option) => option.id === value)
 		setField('clientName', client?.name ?? '')
 		setField('clientEmail', client?.email ?? '')
+		setField('clientDocument', client?.document ?? '')
+		setField('clientAddress', client?.address ?? '')
 	}
 
 	function handleQuoteChange(value: string) {
 		const quoteId = value === 'none' ? '' : value
-		setField('quoteId', quoteId)
 		const quote = quotes.find((option) => option.id === quoteId)
-		if (!quote) return
-		if (!values.clientName.trim()) setField('clientName', quote.clientName)
-		if (!values.clientEmail.trim())
-			setField('clientEmail', quote.clientEmail ?? '')
-		if (!values.title.trim()) setField('title', `Contrato - ${quote.title}`)
-		if (!Number(values.totalValue))
-			setField('totalValue', String(quote.totalValue))
+		if (!quote) {
+			setField('quoteId', quoteId)
+			return
+		}
+
+		// Troca só o que está vazio ou veio do orçamento anterior, para não
+		// apagar o que foi digitado à mão.
+		const previous = quotes.find((option) => option.id === values.quoteId)
+		const next = { ...values, quoteId }
+		const fill = (key: keyof typeof values, to: string, from?: string) => {
+			const current = values[key]
+			if (!current.trim() || current === '0' || current === from) next[key] = to
+		}
+
+		for (const key of [
+			'title',
+			'objectClause',
+			'timelineClause',
+			'paymentClause',
+		] as const) {
+			fill(key, quote.preset[key], previous?.preset[key])
+		}
+		fill('totalValue', String(quote.totalValue), String(previous?.totalValue))
+		fill('startDate', todayInSaoPaulo())
+
+		if (
+			!values.clientName.trim() ||
+			values.clientName === previous?.clientName
+		) {
+			next.clientName = quote.clientName
+			next.clientEmail = quote.clientEmail ?? ''
+			setClientMode(quote.clientId ?? 'manual')
+			const client = clients.find((option) => option.id === quote.clientId)
+			next.clientDocument = client?.document ?? ''
+			next.clientAddress = client?.address ?? ''
+		}
+
+		setValues(next)
 	}
 
 	function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -120,17 +152,31 @@ export function ContractForm({
 			toast.error('Informe o cliente.')
 			return
 		}
+		if (!values.clientDocument.trim() || !values.clientAddress.trim()) {
+			toast.error('Informe o CPF/CNPJ e o endereço do cliente.')
+			return
+		}
+		if (values.timelineClause.includes(DEADLINE_PLACEHOLDER)) {
+			toast.error('Preencha o prazo na cláusula de prazo.')
+			return
+		}
 
 		const input: ContractInput = {
 			title: values.title,
 			clientId: clientMode === 'manual' ? undefined : clientMode,
 			clientName: values.clientName,
 			clientEmail: values.clientEmail || undefined,
+			clientDocument: values.clientDocument,
+			clientAddress: values.clientAddress,
 			quoteId: values.quoteId || undefined,
 			objectClause: values.objectClause || undefined,
 			timelineClause: values.timelineClause || undefined,
 			paymentClause: values.paymentClause || undefined,
 			ipClause: values.ipClause || undefined,
+			warrantyClause: values.warrantyClause || undefined,
+			lateClause: values.lateClause || undefined,
+			terminationClause: values.terminationClause || undefined,
+			forumClause: values.forumClause || undefined,
 			totalValue: Number(values.totalValue) || 0,
 			startDate: values.startDate || undefined,
 			endDate: values.endDate || undefined,
@@ -193,14 +239,14 @@ export function ContractForm({
 								value={values.quoteId || 'none'}
 								onValueChange={handleQuoteChange}
 							>
-								<SelectTrigger id="contract-quote">
+								<SelectTrigger id="contract-quote" className="w-full min-w-0">
 									<SelectValue placeholder="Selecione um orçamento" />
 								</SelectTrigger>
 								<SelectContent>
 									<SelectItem value="none">Nenhum</SelectItem>
 									{quotes.map((quote) => (
 										<SelectItem key={quote.id} value={quote.id}>
-											{quote.number} · {quote.title}
+											{quote.number} · {quote.quoteTitle}
 										</SelectItem>
 									))}
 								</SelectContent>
@@ -237,7 +283,7 @@ export function ContractForm({
 										placeholder="Nome do contratante"
 									/>
 								</div>
-								<div className="flex flex-col gap-2 sm:col-start-2">
+								<div className="flex flex-col gap-2">
 									<Label htmlFor="contract-client-email">
 										E-mail do cliente
 									</Label>
@@ -253,6 +299,32 @@ export function ContractForm({
 								</div>
 							</>
 						)}
+						<div className="flex flex-col gap-2">
+							<Label htmlFor="contract-client-document">
+								CPF/CNPJ do cliente *
+							</Label>
+							<Input
+								id="contract-client-document"
+								value={values.clientDocument}
+								onChange={(event) =>
+									setField('clientDocument', event.target.value)
+								}
+								placeholder="000.000.000-00"
+							/>
+						</div>
+						<div className="flex flex-col gap-2">
+							<Label htmlFor="contract-client-address">
+								Endereço do cliente *
+							</Label>
+							<Input
+								id="contract-client-address"
+								value={values.clientAddress}
+								onChange={(event) =>
+									setField('clientAddress', event.target.value)
+								}
+								placeholder="Rua, número, bairro, cidade/UF, CEP"
+							/>
+						</div>
 					</div>
 				</section>
 
@@ -260,15 +332,48 @@ export function ContractForm({
 					<h2 className="font-mono text-xs uppercase tracking-widest text-primary">
 						Cláusulas
 					</h2>
-					{clauses.map((clause) => (
-						<div className="flex flex-col gap-2" key={clause.key}>
-							<Label htmlFor={`contract-${clause.key}`}>{clause.label}</Label>
+					<div className="flex flex-col gap-2">
+						<Label htmlFor="contract-ip-mode">De quem fica o código</Label>
+						<select
+							id="contract-ip-mode"
+							className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
+							value={ipMode}
+							onChange={(event) =>
+								setField(
+									'ipClause',
+									ipClauses[event.target.value as keyof typeof ipClauses],
+								)
+							}
+						>
+							<option value="gestao">
+								Cliente recebe o código; eu cuido de manutenção e hospedagem
+							</option>
+							<option value="transferencia">
+								Cliente recebe o código e cuida de tudo
+							</option>
+							<option value="licenca">
+								Código fica comigo (cliente só usa)
+							</option>
+							{ipMode === 'personalizada' && (
+								<option value="personalizada" disabled>
+									Texto editado à mão
+								</option>
+							)}
+						</select>
+						<p className="font-mono text-xs text-foreground/40">
+							Confira se o objeto não diz o contrário do que escolher aqui.
+						</p>
+					</div>
+					{clauseSections.map(([key, label]) => (
+						<div className="flex flex-col gap-2" key={key}>
+							<Label htmlFor={`contract-${key}`}>{label}</Label>
 							<Textarea
-								id={`contract-${clause.key}`}
-								value={values[clause.key]}
-								onChange={(event) => setField(clause.key, event.target.value)}
-								placeholder={clause.placeholder}
-								rows={3}
+								id={`contract-${key}`}
+								value={values[key]}
+								onChange={(event) => setField(key, event.target.value)}
+								placeholder={placeholders[key]}
+								rows={4}
+								className="max-h-80"
 							/>
 						</div>
 					))}

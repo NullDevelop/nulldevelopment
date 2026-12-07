@@ -1,4 +1,5 @@
-import { buildContractClauses } from '@/lib/contract-clauses'
+import { buildContractClauses, standardClauses } from '@/lib/contract-clauses'
+import { todayInSaoPaulo } from '@/lib/domains'
 import { prisma } from '@/lib/prisma'
 
 export async function getContracts() {
@@ -41,11 +42,17 @@ export async function getContractById(id: string) {
 		status: contract.status,
 		clientName: contract.client?.name ?? contract.clientName,
 		clientEmail: contract.client?.email ?? contract.clientEmail,
+		clientDocument: contract.clientDocument,
+		clientAddress: contract.clientAddress,
 		totalValue: contract.totalValue,
 		objectClause: contract.objectClause,
 		timelineClause: contract.timelineClause,
 		paymentClause: contract.paymentClause,
 		ipClause: contract.ipClause,
+		warrantyClause: contract.warrantyClause,
+		lateClause: contract.lateClause,
+		terminationClause: contract.terminationClause,
+		forumClause: contract.forumClause,
 		startDate: contract.startDate?.toISOString() ?? null,
 		endDate: contract.endDate?.toISOString() ?? null,
 		createdAt: contract.createdAt.toISOString(),
@@ -83,11 +90,17 @@ export async function getContractFormData(id: string) {
 		clientId: contract.clientId,
 		clientName: contract.clientName,
 		clientEmail: contract.clientEmail,
+		clientDocument: contract.clientDocument,
+		clientAddress: contract.clientAddress,
 		quoteId: contract.quoteId,
 		objectClause: contract.objectClause,
 		timelineClause: contract.timelineClause,
 		paymentClause: contract.paymentClause,
 		ipClause: contract.ipClause,
+		warrantyClause: contract.warrantyClause,
+		lateClause: contract.lateClause,
+		terminationClause: contract.terminationClause,
+		forumClause: contract.forumClause,
 		totalValue: contract.totalValue,
 		startDate: contract.startDate?.toISOString() ?? null,
 		endDate: contract.endDate?.toISOString() ?? null,
@@ -99,65 +112,65 @@ export type ContractFormData = NonNullable<
 >
 
 export async function getContractFormOptions(quoteId?: string) {
-	const [clients, quotes, quote] = await Promise.all([
+	const [clients, quotes] = await Promise.all([
 		prisma.client.findMany({
-			select: { id: true, name: true, email: true },
+			select: {
+				id: true,
+				name: true,
+				email: true,
+				document: true,
+				address: true,
+			},
 			orderBy: { name: 'asc' },
 		}),
 		prisma.quote.findMany({
-			select: {
-				id: true,
-				number: true,
-				title: true,
-				clientName: true,
-				clientEmail: true,
-				totalValue: true,
+			include: {
+				items: { orderBy: { order: 'asc' } },
+				bonuses: { orderBy: { order: 'asc' } },
 			},
 			orderBy: { createdAt: 'desc' },
 		}),
-		quoteId
-			? prisma.quote.findUnique({ where: { id: quoteId } })
-			: Promise.resolve(null),
 	])
 
-	const preset = quote ? buildContractClauses(quote) : null
-	const linkedClientId =
-		quote?.clientId && clients.some((client) => client.id === quote.clientId)
+	// Cada orçamento já leva o que preenche o formulário ao ser escolhido.
+	const quoteOptions = quotes.map((quote) => ({
+		id: quote.id,
+		number: quote.number,
+		clientId: clients.some((client) => client.id === quote.clientId)
 			? quote.clientId
-			: null
+			: null,
+		clientName: quote.clientName,
+		clientEmail: quote.clientEmail,
+		totalValue: quote.totalValue,
+		quoteTitle: quote.title,
+		preset: buildContractClauses(quote),
+	}))
+
+	const quote = quoteOptions.find((option) => option.id === quoteId)
+
+	const client = clients.find((option) => option.id === quote?.clientId)
 
 	const initialContract: ContractFormData = {
+		...standardClauses,
 		id: '',
-		title: preset?.title ?? '',
-		clientId: linkedClientId,
+		title: quote?.preset.title ?? '',
+		clientId: quote?.clientId ?? null,
 		clientName: quote?.clientName ?? '',
 		clientEmail: quote?.clientEmail ?? '',
+		clientDocument: client?.document ?? '',
+		clientAddress: client?.address ?? '',
 		quoteId: quote?.id ?? '',
-		objectClause: preset?.objectClause ?? '',
-		timelineClause: preset?.timelineClause ?? '',
-		paymentClause: preset?.paymentClause ?? '',
-		ipClause: preset?.ipClause ?? '',
+		objectClause: quote?.preset.objectClause ?? '',
+		timelineClause: quote?.preset.timelineClause ?? '',
+		paymentClause: quote?.preset.paymentClause ?? '',
 		totalValue: quote?.totalValue ?? 0,
-		startDate: quote ? new Date().toISOString().slice(0, 10) : '',
-		endDate: quote?.expirationDate?.toISOString().slice(0, 10) ?? '',
+		startDate: quote ? todayInSaoPaulo() : '',
+		endDate: '',
 	}
 
 	return {
-		clients: clients.map((client) => ({
-			id: client.id,
-			name: client.name,
-			email: client.email,
-		})),
-		quotes: quotes.map((item) => ({
-			id: item.id,
-			number: item.number,
-			title: item.title,
-			clientName: item.clientName,
-			clientEmail: item.clientEmail,
-			totalValue: item.totalValue,
-		})),
-		preset,
-		linkedClientId,
+		clients,
+		quotes: quoteOptions,
 		initialContract,
 	}
 }
