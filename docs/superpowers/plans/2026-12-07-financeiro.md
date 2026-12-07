@@ -20,3 +20,5 @@
 3. Página, ações e componente em `src/app/(auth)/dashboard/finance/`, permissões `billing:*`; item no menu.
 
 **Atenção:** o `.env` e a produção usam o mesmo banco; a migração só é aplicada com OK do dono.
+
+**Ajuste (07/12/2026):** campo Conta/cartão (texto livre, com sugestões do que já foi usado) e máscara de moeda no valor.

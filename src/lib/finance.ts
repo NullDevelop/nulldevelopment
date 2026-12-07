@@ -1,3 +1,5 @@
+import { formatCurrency } from './billing-format'
+
 export type FinanceKind = 'gasto' | 'recebimento'
 
 export const financeCategories: Record<FinanceKind, readonly string[]> = {
@@ -19,6 +21,8 @@ export interface FinanceItem {
 	description: string
 	category: string
 	amountCents: number
+	/** Conta ou cartão de onde saiu ou onde entrou o dinheiro. */
+	account: string | null
 	/** AAAA-MM-DD; no fixo, é a primeira cobrança. */
 	date: string
 	monthly: boolean
@@ -35,6 +39,12 @@ export function parseAmount(text: string) {
 	if (!/^\d+(\.\d{1,2})?$/.test(value)) return null
 	const cents = Math.round(Number(value) * 100)
 	return cents > 0 ? cents : null
+}
+
+/** Máscara do campo de valor: os dígitos entram pelos centavos. */
+export function maskAmount(text: string) {
+	const cents = Number(text.replace(/\D/g, '').slice(0, 9))
+	return cents ? formatCurrency(cents / 100) : ''
 }
 
 export function shiftMonth(month: string, delta: number) {

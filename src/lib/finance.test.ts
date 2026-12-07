@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
 	type FinanceItem,
+	maskAmount,
 	parseAmount,
 	shiftMonth,
 	summarize,
@@ -14,6 +15,7 @@ const item = (data: Partial<FinanceItem>): FinanceItem => ({
 	description: 'x',
 	category: 'Outros',
 	amountCents: 1000,
+	account: null,
 	date: '2026-10-10',
 	monthly: false,
 	endsOn: null,
@@ -83,4 +85,15 @@ test('saldo do ano vai de janeiro até o mês escolhido', () => {
 		item({ kind: 'recebimento', amountCents: 9000, date: '2026-02-01' }),
 	]
 	assert.equal(summarizeYear(items, '2026-03'), 9000 - 3000)
+})
+
+test('formata o valor enquanto digita', () => {
+	// O Intl separa o R$ com um espaço não separável.
+	const mask = (text: string) => maskAmount(text).replace(/\s/g, ' ')
+	assert.equal(mask('5'), 'R$ 0,05')
+	assert.equal(mask('55000'), 'R$ 550,00')
+	assert.equal(mask('R$ 1.234,567'), 'R$ 12.345,67')
+	assert.equal(mask(''), '')
+	assert.equal(mask('R$ 0,0'), '')
+	assert.equal(parseAmount(maskAmount('123456')), 123456)
 })

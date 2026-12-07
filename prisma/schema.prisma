@@ -391,6 +391,7 @@ model FinanceEntry {
   description String
   category    String
   amountCents Int
+  account     String? // conta ou cartão
   date        DateTime @db.Date
   monthly     Boolean  @default(false)
   endsOn      String? // AAAA-MM do último mês de um lançamento fixo

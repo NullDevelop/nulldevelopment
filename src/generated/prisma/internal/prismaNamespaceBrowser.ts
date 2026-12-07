@@ -440,6 +440,7 @@ export const FinanceEntryScalarFieldEnum = {
   description: 'description',
   category: 'category',
   amountCents: 'amountCents',
+  account: 'account',
   date: 'date',
   monthly: 'monthly',
   endsOn: 'endsOn',

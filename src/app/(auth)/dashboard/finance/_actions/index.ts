@@ -12,6 +12,7 @@ const EntrySchema = z
 		description: z.string().trim().min(1, 'Informe a descrição'),
 		category: z.string(),
 		amount: z.string(),
+		account: z.string().trim(),
 		date: z.iso.date('Informe a data'),
 		monthly: z.boolean(),
 		endsOn: z.string(),
@@ -43,6 +44,7 @@ export async function saveEntry(id: string | null, input: EntryInput) {
 	const data = {
 		...rest,
 		amountCents,
+		account: rest.account || null,
 		date: new Date(date),
 		endsOn: rest.monthly && endsOn ? endsOn : null,
 	}

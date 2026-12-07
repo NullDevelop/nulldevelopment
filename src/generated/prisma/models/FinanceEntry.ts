@@ -40,6 +40,7 @@ export type FinanceEntryMinAggregateOutputType = {
   description: string | null
   category: string | null
   amountCents: number | null
+  account: string | null
   date: Date | null
   monthly: boolean | null
   endsOn: string | null
@@ -53,6 +54,7 @@ export type FinanceEntryMaxAggregateOutputType = {
   description: string | null
   category: string | null
   amountCents: number | null
+  account: string | null
   date: Date | null
   monthly: boolean | null
   endsOn: string | null
@@ -66,6 +68,7 @@ export type FinanceEntryCountAggregateOutputType = {
   description: number
   category: number
   amountCents: number
+  account: number
   date: number
   monthly: number
   endsOn: number
@@ -89,6 +92,7 @@ export type FinanceEntryMinAggregateInputType = {
   description?: true
   category?: true
   amountCents?: true
+  account?: true
   date?: true
   monthly?: true
   endsOn?: true
@@ -102,6 +106,7 @@ export type FinanceEntryMaxAggregateInputType = {
   description?: true
   category?: true
   amountCents?: true
+  account?: true
   date?: true
   monthly?: true
   endsOn?: true
@@ -115,6 +120,7 @@ export type FinanceEntryCountAggregateInputType = {
   description?: true
   category?: true
   amountCents?: true
+  account?: true
   date?: true
   monthly?: true
   endsOn?: true
@@ -215,6 +221,7 @@ export type FinanceEntryGroupByOutputType = {
   description: string
   category: string
   amountCents: number
+  account: string | null
   date: Date
   monthly: boolean
   endsOn: string | null
@@ -251,6 +258,7 @@ export type FinanceEntryWhereInput = {
   description?: Prisma.StringFilter<"FinanceEntry"> | string
   category?: Prisma.StringFilter<"FinanceEntry"> | string
   amountCents?: Prisma.IntFilter<"FinanceEntry"> | number
+  account?: Prisma.StringNullableFilter<"FinanceEntry"> | string | null
   date?: Prisma.DateTimeFilter<"FinanceEntry"> | Date | string
   monthly?: Prisma.BoolFilter<"FinanceEntry"> | boolean
   endsOn?: Prisma.StringNullableFilter<"FinanceEntry"> | string | null
@@ -264,6 +272,7 @@ export type FinanceEntryOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   amountCents?: Prisma.SortOrder
+  account?: Prisma.SortOrderInput | Prisma.SortOrder
   date?: Prisma.SortOrder
   monthly?: Prisma.SortOrder
   endsOn?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -280,6 +289,7 @@ export type FinanceEntryWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"FinanceEntry"> | string
   category?: Prisma.StringFilter<"FinanceEntry"> | string
   amountCents?: Prisma.IntFilter<"FinanceEntry"> | number
+  account?: Prisma.StringNullableFilter<"FinanceEntry"> | string | null
   date?: Prisma.DateTimeFilter<"FinanceEntry"> | Date | string
   monthly?: Prisma.BoolFilter<"FinanceEntry"> | boolean
   endsOn?: Prisma.StringNullableFilter<"FinanceEntry"> | string | null
@@ -293,6 +303,7 @@ export type FinanceEntryOrderByWithAggregationInput = {
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   amountCents?: Prisma.SortOrder
+  account?: Prisma.SortOrderInput | Prisma.SortOrder
   date?: Prisma.SortOrder
   monthly?: Prisma.SortOrder
   endsOn?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -314,6 +325,7 @@ export type FinanceEntryScalarWhereWithAggregatesInput = {
   description?: Prisma.StringWithAggregatesFilter<"FinanceEntry"> | string
   category?: Prisma.StringWithAggregatesFilter<"FinanceEntry"> | string
   amountCents?: Prisma.IntWithAggregatesFilter<"FinanceEntry"> | number
+  account?: Prisma.StringNullableWithAggregatesFilter<"FinanceEntry"> | string | null
   date?: Prisma.DateTimeWithAggregatesFilter<"FinanceEntry"> | Date | string
   monthly?: Prisma.BoolWithAggregatesFilter<"FinanceEntry"> | boolean
   endsOn?: Prisma.StringNullableWithAggregatesFilter<"FinanceEntry"> | string | null
@@ -327,6 +339,7 @@ export type FinanceEntryCreateInput = {
   description: string
   category: string
   amountCents: number
+  account?: string | null
   date: Date | string
   monthly?: boolean
   endsOn?: string | null
@@ -340,6 +353,7 @@ export type FinanceEntryUncheckedCreateInput = {
   description: string
   category: string
   amountCents: number
+  account?: string | null
   date: Date | string
   monthly?: boolean
   endsOn?: string | null
@@ -353,6 +367,7 @@ export type FinanceEntryUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
+  account?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   monthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   endsOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -366,6 +381,7 @@ export type FinanceEntryUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
+  account?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   monthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   endsOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -379,6 +395,7 @@ export type FinanceEntryCreateManyInput = {
   description: string
   category: string
   amountCents: number
+  account?: string | null
   date: Date | string
   monthly?: boolean
   endsOn?: string | null
@@ -392,6 +409,7 @@ export type FinanceEntryUpdateManyMutationInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
+  account?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   monthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   endsOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -405,6 +423,7 @@ export type FinanceEntryUncheckedUpdateManyInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
+  account?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   monthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   endsOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -418,6 +437,7 @@ export type FinanceEntryCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   amountCents?: Prisma.SortOrder
+  account?: Prisma.SortOrder
   date?: Prisma.SortOrder
   monthly?: Prisma.SortOrder
   endsOn?: Prisma.SortOrder
@@ -435,6 +455,7 @@ export type FinanceEntryMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   amountCents?: Prisma.SortOrder
+  account?: Prisma.SortOrder
   date?: Prisma.SortOrder
   monthly?: Prisma.SortOrder
   endsOn?: Prisma.SortOrder
@@ -448,6 +469,7 @@ export type FinanceEntryMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   amountCents?: Prisma.SortOrder
+  account?: Prisma.SortOrder
   date?: Prisma.SortOrder
   monthly?: Prisma.SortOrder
   endsOn?: Prisma.SortOrder
@@ -467,6 +489,7 @@ export type FinanceEntrySelect<ExtArgs extends runtime.Types.Extensions.Internal
   description?: boolean
   category?: boolean
   amountCents?: boolean
+  account?: boolean
   date?: boolean
   monthly?: boolean
   endsOn?: boolean
@@ -480,6 +503,7 @@ export type FinanceEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   description?: boolean
   category?: boolean
   amountCents?: boolean
+  account?: boolean
   date?: boolean
   monthly?: boolean
   endsOn?: boolean
@@ -493,6 +517,7 @@ export type FinanceEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   description?: boolean
   category?: boolean
   amountCents?: boolean
+  account?: boolean
   date?: boolean
   monthly?: boolean
   endsOn?: boolean
@@ -506,6 +531,7 @@ export type FinanceEntrySelectScalar = {
   description?: boolean
   category?: boolean
   amountCents?: boolean
+  account?: boolean
   date?: boolean
   monthly?: boolean
   endsOn?: boolean
@@ -513,7 +539,7 @@ export type FinanceEntrySelectScalar = {
   updatedAt?: boolean
 }
 
-export type FinanceEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "kind" | "description" | "category" | "amountCents" | "date" | "monthly" | "endsOn" | "createdAt" | "updatedAt", ExtArgs["result"]["financeEntry"]>
+export type FinanceEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "kind" | "description" | "category" | "amountCents" | "account" | "date" | "monthly" | "endsOn" | "createdAt" | "updatedAt", ExtArgs["result"]["financeEntry"]>
 
 export type $FinanceEntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "FinanceEntry"
@@ -524,6 +550,7 @@ export type $FinanceEntryPayload<ExtArgs extends runtime.Types.Extensions.Intern
     description: string
     category: string
     amountCents: number
+    account: string | null
     date: Date
     monthly: boolean
     endsOn: string | null
@@ -957,6 +984,7 @@ export interface FinanceEntryFieldRefs {
   readonly description: Prisma.FieldRef<"FinanceEntry", 'String'>
   readonly category: Prisma.FieldRef<"FinanceEntry", 'String'>
   readonly amountCents: Prisma.FieldRef<"FinanceEntry", 'Int'>
+  readonly account: Prisma.FieldRef<"FinanceEntry", 'String'>
   readonly date: Prisma.FieldRef<"FinanceEntry", 'DateTime'>
   readonly monthly: Prisma.FieldRef<"FinanceEntry", 'Boolean'>
   readonly endsOn: Prisma.FieldRef<"FinanceEntry", 'String'>

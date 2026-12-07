@@ -23,6 +23,7 @@ import {
 	type FinanceItem,
 	type FinanceKind,
 	financeCategories,
+	maskAmount,
 	shiftMonth,
 	summarize,
 	summarizeYear,
@@ -62,6 +63,7 @@ export function FinanceManager({
 
 	const summary = summarize(items, month)
 	const yearBalance = summarizeYear(items, month)
+	const accounts = [...new Set(items.flatMap((item) => item.account ?? []))]
 
 	function emptyForm(): EntryInput {
 		return {
@@ -69,6 +71,7 @@ export function FinanceManager({
 			description: '',
 			category: financeCategories.gasto[0],
 			amount: '',
+			account: '',
 			date: today.startsWith(month) ? today : `${month}-01`,
 			monthly: false,
 			endsOn: '',
@@ -83,7 +86,8 @@ export function FinanceManager({
 						kind: item.kind,
 						description: item.description,
 						category: item.category,
-						amount: (item.amountCents / 100).toFixed(2).replace('.', ','),
+						amount: maskAmount(String(item.amountCents)),
+						account: item.account ?? '',
 						date: item.date,
 						monthly: item.monthly,
 						endsOn: item.endsOn ?? '',
@@ -219,12 +223,13 @@ export function FinanceManager({
 					</p>
 				) : (
 					<div className="overflow-x-auto">
-						<table className="w-full min-w-[720px]">
+						<table className="w-full min-w-[860px]">
 							<thead>
 								<tr className="border-b border-white/5">
 									<th className={headerClass}>Data</th>
 									<th className={headerClass}>Descrição</th>
 									<th className={headerClass}>Categoria</th>
+									<th className={headerClass}>Conta/cartão</th>
 									<th className={`${headerClass} text-right`}>Valor</th>
 									<th className={`${headerClass} text-right`}>Ações</th>
 								</tr>
@@ -253,6 +258,9 @@ export function FinanceManager({
 										</td>
 										<td className="px-6 py-4 font-mono text-xs text-foreground/60">
 											{entry.category}
+										</td>
+										<td className="px-6 py-4 font-mono text-xs text-foreground/60">
+											{entry.account ?? '—'}
 										</td>
 										<td
 											className={`px-6 py-4 text-right font-mono text-sm ${entry.kind === 'gasto' ? 'text-red-400' : 'text-green-400'}`}
@@ -349,14 +357,16 @@ export function FinanceManager({
 						</div>
 						<div className="grid gap-4 sm:grid-cols-2">
 							<div className="flex flex-col gap-2">
-								<Label htmlFor="entry-amount">Valor (R$) *</Label>
+								<Label htmlFor="entry-amount">Valor *</Label>
 								<Input
 									id="entry-amount"
 									required
-									inputMode="decimal"
+									inputMode="numeric"
 									value={values.amount}
-									onChange={(event) => setField('amount', event.target.value)}
-									placeholder="99,90"
+									onChange={(event) =>
+										setField('amount', maskAmount(event.target.value))
+									}
+									placeholder="R$ 0,00"
 								/>
 							</div>
 							<div className="flex flex-col gap-2">
@@ -371,6 +381,25 @@ export function FinanceManager({
 									onChange={(event) => setField('date', event.target.value)}
 								/>
 							</div>
+						</div>
+						<div className="flex flex-col gap-2">
+							<Label htmlFor="entry-account">
+								{values.kind === 'gasto'
+									? 'Saiu de qual conta/cartão'
+									: 'Entrou em qual conta'}
+							</Label>
+							<Input
+								id="entry-account"
+								list="entry-accounts"
+								value={values.account}
+								onChange={(event) => setField('account', event.target.value)}
+								placeholder="Ex.: Nubank PJ, cartão Inter"
+							/>
+							<datalist id="entry-accounts">
+								{accounts.map((account) => (
+									<option key={account} value={account} />
+								))}
+							</datalist>
 						</div>
 						<label className="flex items-center gap-2 text-sm">
 							<input

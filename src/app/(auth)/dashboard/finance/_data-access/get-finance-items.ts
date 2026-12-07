@@ -12,6 +12,7 @@ export async function getFinanceItems(): Promise<FinanceItem[]> {
 		description: entry.description,
 		category: entry.category,
 		amountCents: entry.amountCents,
+		account: entry.account,
 		date: entry.date.toISOString().slice(0, 10),
 		monthly: entry.monthly,
 		endsOn: entry.endsOn,
