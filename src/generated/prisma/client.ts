@@ -131,3 +131,8 @@ export type LeadMessage = Prisma.LeadMessageModel
  * 
  */
 export type ImportBatch = Prisma.ImportBatchModel
+/**
+ * Model Domain
+ * 
+ */
+export type Domain = Prisma.DomainModel

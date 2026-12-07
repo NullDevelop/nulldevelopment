@@ -373,3 +373,14 @@ model ImportBatch {
 
   @@map("lead_import_batches")
 }
+
+model Domain {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  expiresOn DateTime @db.Date
+  contact   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("domains")
+}

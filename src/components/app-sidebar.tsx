@@ -4,6 +4,7 @@ import {
 	Building2,
 	FileSignature,
 	FileText,
+	Globe,
 	Home,
 	LayoutDashboard,
 	Library,
@@ -39,6 +40,7 @@ const menuItems = [
 	{ title: 'Catálogo', icon: Library, url: '/dashboard/catalog' },
 	{ title: 'Orçamentos', icon: Receipt, url: '/dashboard/budgets' },
 	{ title: 'Contratos', icon: FileSignature, url: '/dashboard/contracts' },
+	{ title: 'Domínios', icon: Globe, url: '/dashboard/domains' },
 	{ title: 'Mensagens', icon: Send, url: '/dashboard/messages' },
 	{ title: 'Prospecção', icon: Target, url: '/dashboard/leads' },
 ]
