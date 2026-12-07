@@ -1,4 +1,4 @@
-import { getDomainStatus, todayInSaoPaulo } from '@/lib/domains'
+import { daysUntil, getDomainStatus, todayInSaoPaulo } from '@/lib/domains'
 import { prisma } from '@/lib/prisma'
 
 export async function getDomains() {
@@ -15,6 +15,7 @@ export async function getDomains() {
 			expiresOn,
 			contact: domain.contact,
 			status: getDomainStatus(expiresOn, today),
+			daysLeft: daysUntil(expiresOn, today),
 		}
 	})
 }

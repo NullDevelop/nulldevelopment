@@ -21,3 +21,12 @@
 4. Item no menu (`src/components/app-sidebar.tsx`).
 
 **Verificação:** `npx tsx --test src/lib/domains.test.ts`, `npx tsc --noEmit`, `npx biome check`, `npm run build`. A migração só é aplicada com OK do dono.
+
+## Aviso de vencimento (aprovado em 07/12/2026: e-mail e painel)
+
+- Quadro no Dashboard com os domínios Congelados e Expirando.
+- Cron da Vercel diário (8h de Brasília) em `/api/cron/domains`, protegido por `CRON_SECRET`.
+- E-mail via Resend para o e-mail da empresa quando algum domínio faltar 30, 15, 7, 3, 1 ou 0 dias, e a cada 7 dias depois de vencido. Lista todos os pendentes.
+- Sem tabela nova: se uma execução diária falhar, aquele marco é pulado.
+
+**Alternativas descartadas:** só painel (depende de abrir o site); WhatsApp (a Evolution parece rodar local).

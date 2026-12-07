@@ -16,11 +16,9 @@ import {
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { type DomainStatus, formatDay } from '@/lib/domains'
+import { type DomainStatus, formatDay, PAYMENT_URL } from '@/lib/domains'
 import { deleteDomain, saveDomain } from '../_actions'
 import type { DomainRow } from '../_data-access/get-domains'
-
-const PAYMENT_URL = 'https://registro.br/'
 
 const statusBadges: Record<DomainStatus, { label: string; style: string }> = {
 	congelado: {

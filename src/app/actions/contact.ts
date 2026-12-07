@@ -1,7 +1,7 @@
 'use server'
 
 import { z } from 'zod'
-import { company } from '@/lib/company'
+import { sendCompanyEmail } from '@/lib/email'
 import { prisma } from '@/lib/prisma'
 
 const MessageSchema = z.object({
@@ -14,39 +14,20 @@ const MessageSchema = z.object({
 })
 
 async function sendContactEmail(data: z.infer<typeof MessageSchema>) {
-	const apiKey = process.env.RESEND_API_KEY
-	if (!apiKey) {
-		throw new Error('RESEND_API_KEY is not configured')
-	}
-
-	const response = await fetch('https://api.resend.com/emails', {
-		method: 'POST',
-		headers: {
-			Authorization: `Bearer ${apiKey}`,
-			'Content-Type': 'application/json',
-		},
-		body: JSON.stringify({
-			from: `Null Development <${company.email}>`,
-			to: [company.email],
-			reply_to: data.email,
-			subject: 'Nova mensagem de contato - Null Development',
-			text: [
-				`Nome: ${data.name}`,
-				`E-mail: ${data.email}`,
-				`Telefone: ${data.phone || 'Não informado'}`,
-				`Cidade: ${data.city || 'Não informada'}`,
-				`Segmento: ${data.industry || 'Não informado'}`,
-				'',
-				'Mensagem:',
-				data.message,
-			].join('\n'),
-		}),
-		cache: 'no-store',
+	await sendCompanyEmail({
+		replyTo: data.email,
+		subject: 'Nova mensagem de contato - Null Development',
+		text: [
+			`Nome: ${data.name}`,
+			`E-mail: ${data.email}`,
+			`Telefone: ${data.phone || 'Não informado'}`,
+			`Cidade: ${data.city || 'Não informada'}`,
+			`Segmento: ${data.industry || 'Não informado'}`,
+			'',
+			'Mensagem:',
+			data.message,
+		].join('\n'),
 	})
-
-	if (!response.ok) {
-		throw new Error(`Resend request failed with status ${response.status}`)
-	}
 }
 
 export async function saveMessage(data: z.infer<typeof MessageSchema>) {
