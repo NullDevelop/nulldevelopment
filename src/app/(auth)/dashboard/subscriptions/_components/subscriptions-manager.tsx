@@ -12,6 +12,12 @@ import { useRouter } from 'next/navigation'
 import { type FormEvent, useState, useTransition } from 'react'
 import { toast } from 'sonner'
 import { DeleteBillingButton } from '@/components/billing/delete-billing-button'
+import {
+	Accordion,
+	AccordionContent,
+	AccordionItem,
+	AccordionTrigger,
+} from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import {
 	Dialog,
@@ -29,6 +35,7 @@ import { maskAmount } from '@/lib/finance'
 import {
 	type Cycle,
 	chargeMessage,
+	groupByClient,
 	lateAmount,
 	type SubscriptionStatus,
 	subscriptionStatus,
@@ -109,6 +116,17 @@ export function SubscriptionsManager({
 			.reduce((total, row) => total + row.amountCents, 0)
 	const count = (status: SubscriptionStatus) =>
 		rows.filter((row) => row.status === status).length
+
+	const groups = groupByClient(subscriptions, today)
+	// Já abre quem precisa de atenção; o resto o clique abre.
+	const [openGroups, setOpenGroups] = useState(() =>
+		groups
+			.filter(
+				(group) =>
+					group.status === 'atrasada' || group.status === 'vence em breve',
+			)
+			.map((group) => group.key),
+	)
 
 	const quote = quotes.find((option) => option.id === quoteId)
 	const suggestions =
@@ -292,143 +310,181 @@ export function SubscriptionsManager({
 						Nenhuma cobrança cadastrada.
 					</p>
 				) : (
-					<div className="overflow-x-auto">
-						<table className="w-full min-w-[820px]">
-							<thead>
-								<tr className="border-b border-white/5">
-									<th className={headerClass}>Cliente</th>
-									<th className={headerClass}>Valor</th>
-									<th className={headerClass}>Vencimento</th>
-									<th className={headerClass}>Situação</th>
-									<th className={`${headerClass} text-right`}>Ações</th>
-								</tr>
-							</thead>
-							<tbody>
-								{rows.map((row) => {
-									const link = whatsappLink(
-										row.phone,
-										chargeMessage(row, today),
-									)
-									const daysLeft = daysUntil(row.nextDueOn, today)
-									return (
-										<tr
-											key={row.id}
-											className="border-b border-white/5 last:border-0 hover:bg-white/3 transition-colors"
+					<Accordion
+						type="multiple"
+						value={openGroups}
+						onValueChange={setOpenGroups}
+					>
+						{groups.map((group) => (
+							<AccordionItem
+								key={group.key}
+								value={group.key}
+								className="border-white/5"
+							>
+								<AccordionTrigger className="items-center rounded-none px-6 hover:bg-white/3 hover:no-underline">
+									<span className="flex flex-1 flex-wrap items-center justify-between gap-x-6 gap-y-1">
+										<span>
+											<span className="block text-base text-foreground">
+												{group.clientName}
+											</span>
+											<span className="block font-mono text-xs font-normal text-foreground/40">
+												{group.charges.length === 1
+													? '1 cobrança'
+													: `${group.charges.length} cobranças`}
+												{group.monthlyCents > 0 &&
+													` · ${money(group.monthlyCents)}/mês`}
+												{group.yearlyCents > 0 &&
+													` · ${money(group.yearlyCents)}/ano`}
+											</span>
+										</span>
+										<span
+											className={`font-mono text-xs font-normal ${statusStyles[group.status]}`}
 										>
-											<td className="px-6 py-4">
-												<span className="font-medium text-foreground">
-													{row.clientName}
-												</span>
-												<span className="block font-mono text-xs text-foreground/40">
-													{row.service}
-												</span>
-											</td>
-											<td className="px-6 py-4 font-mono text-sm">
-												{money(row.amountCents)}
-												<span className="text-foreground/40">
-													/{row.cycle === 'mensal' ? 'mês' : 'ano'}
-												</span>
-												{row.status === 'atrasada' && (
-													<span className="block text-xs text-red-400">
-														hoje:{' '}
-														{money(lateAmount(row.amountCents, -daysLeft))}
-													</span>
-												)}
-											</td>
-											<td className="px-6 py-4 font-mono text-xs text-foreground/60">
-												{row.active ? formatDay(row.nextDueOn) : '—'}
-												{row.active && row.endsOn && (
-													<span className="block text-foreground/30">
-														última em {formatDay(row.endsOn)}
-													</span>
-												)}
-											</td>
-											<td
-												className={`px-6 py-4 font-mono text-xs ${statusStyles[row.status]}`}
-											>
-												{row.status}
-												{(row.status === 'atrasada' ||
-													row.status === 'vence em breve') && (
-													<span className="block">
-														{describeDaysLeft(daysLeft)}
-													</span>
-												)}
-											</td>
-											<td className="px-6 py-4">
-												<div className="flex items-center justify-end gap-1">
-													{row.active && link && (
-														<Button asChild variant="ghost" size="icon">
-															<a
-																href={link}
-																target="_blank"
-																rel="noopener noreferrer"
-																aria-label={`Cobrar ${row.clientName} no WhatsApp`}
-																title="Cobrar no WhatsApp"
+											{group.status}
+											{group.status !== 'encerrada' &&
+												` · ${formatDay(group.nextDueOn)}`}
+										</span>
+									</span>
+								</AccordionTrigger>
+								<AccordionContent className="border-t border-white/5 bg-black/20 pb-0">
+									<div className="overflow-x-auto">
+										<table className="w-full min-w-[820px]">
+											<thead>
+												<tr className="border-b border-white/5">
+													<th className={headerClass}>Serviço</th>
+													<th className={headerClass}>Valor</th>
+													<th className={headerClass}>Vencimento</th>
+													<th className={headerClass}>Situação</th>
+													<th className={`${headerClass} text-right`}>Ações</th>
+												</tr>
+											</thead>
+											<tbody>
+												{group.charges.map((row) => {
+													const link = whatsappLink(
+														row.phone,
+														chargeMessage(row, today),
+													)
+													const daysLeft = daysUntil(row.nextDueOn, today)
+													return (
+														<tr
+															key={row.id}
+															className="border-b border-white/5 last:border-0 hover:bg-white/3 transition-colors"
+														>
+															<td className="px-6 py-4 font-medium text-foreground">
+																{row.service}
+															</td>
+															<td className="px-6 py-4 font-mono text-sm">
+																{money(row.amountCents)}
+																<span className="text-foreground/40">
+																	/{row.cycle === 'mensal' ? 'mês' : 'ano'}
+																</span>
+																{row.status === 'atrasada' && (
+																	<span className="block text-xs text-red-400">
+																		hoje:{' '}
+																		{money(
+																			lateAmount(row.amountCents, -daysLeft),
+																		)}
+																	</span>
+																)}
+															</td>
+															<td className="px-6 py-4 font-mono text-xs text-foreground/60">
+																{row.active ? formatDay(row.nextDueOn) : '—'}
+																{row.active && row.endsOn && (
+																	<span className="block text-foreground/30">
+																		última em {formatDay(row.endsOn)}
+																	</span>
+																)}
+															</td>
+															<td
+																className={`px-6 py-4 font-mono text-xs ${statusStyles[row.status]}`}
 															>
-																<MessageCircle className="size-4" />
-															</a>
-														</Button>
-													)}
-													{row.active && (
-														<Button
-															type="button"
-															variant="outline"
-															size="sm"
-															onClick={() => openPayment(row)}
-														>
-															<Check className="size-4" />
-															Recebi
-														</Button>
-													)}
-													{row.lastPaidDueOn && (
-														<Button
-															type="button"
-															variant="ghost"
-															size="icon"
-															disabled={isPending}
-															aria-label={`Desfazer o recebimento de ${formatDay(row.lastPaidDueOn)}`}
-															title={`Desfazer o recebimento de ${formatDay(row.lastPaidDueOn)}`}
-															onClick={() => {
-																if (
-																	window.confirm(
-																		`Desfazer o recebimento do vencimento ${formatDay(row.lastPaidDueOn ?? '')}? Ele sai do Financeiro.`,
-																	)
-																) {
-																	run(
-																		() => undoLastPayment(row.id),
-																		'Recebimento desfeito.',
-																	)
-																}
-															}}
-														>
-															<Undo2 className="size-4" />
-														</Button>
-													)}
-													<Button
-														type="button"
-														variant="ghost"
-														size="icon"
-														aria-label={`Editar ${row.service} de ${row.clientName}`}
-														onClick={() => openForm(row)}
-													>
-														<Pencil className="size-4" />
-													</Button>
-													<DeleteBillingButton
-														entity="cobrança"
-														successMessage="Cobrança excluída com sucesso!"
-														onDelete={async () => {
-															await deleteSubscription(row.id)
-															router.refresh()
-														}}
-													/>
-												</div>
-											</td>
-										</tr>
-									)
-								})}
-							</tbody>
-						</table>
-					</div>
+																{row.status}
+																{(row.status === 'atrasada' ||
+																	row.status === 'vence em breve') && (
+																	<span className="block">
+																		{describeDaysLeft(daysLeft)}
+																	</span>
+																)}
+															</td>
+															<td className="px-6 py-4">
+																<div className="flex items-center justify-end gap-1">
+																	{row.active && link && (
+																		<Button asChild variant="ghost" size="icon">
+																			<a
+																				href={link}
+																				target="_blank"
+																				rel="noopener noreferrer"
+																				aria-label={`Cobrar ${row.clientName} no WhatsApp`}
+																				title="Cobrar no WhatsApp"
+																			>
+																				<MessageCircle className="size-4" />
+																			</a>
+																		</Button>
+																	)}
+																	{row.active && (
+																		<Button
+																			type="button"
+																			variant="outline"
+																			size="sm"
+																			onClick={() => openPayment(row)}
+																		>
+																			<Check className="size-4" />
+																			Recebi
+																		</Button>
+																	)}
+																	{row.lastPaidDueOn && (
+																		<Button
+																			type="button"
+																			variant="ghost"
+																			size="icon"
+																			disabled={isPending}
+																			aria-label={`Desfazer o recebimento de ${formatDay(row.lastPaidDueOn)}`}
+																			title={`Desfazer o recebimento de ${formatDay(row.lastPaidDueOn)}`}
+																			onClick={() => {
+																				if (
+																					window.confirm(
+																						`Desfazer o recebimento do vencimento ${formatDay(row.lastPaidDueOn ?? '')}? Ele sai do Financeiro.`,
+																					)
+																				) {
+																					run(
+																						() => undoLastPayment(row.id),
+																						'Recebimento desfeito.',
+																					)
+																				}
+																			}}
+																		>
+																			<Undo2 className="size-4" />
+																		</Button>
+																	)}
+																	<Button
+																		type="button"
+																		variant="ghost"
+																		size="icon"
+																		aria-label={`Editar ${row.service} de ${row.clientName}`}
+																		onClick={() => openForm(row)}
+																	>
+																		<Pencil className="size-4" />
+																	</Button>
+																	<DeleteBillingButton
+																		entity="cobrança"
+																		successMessage="Cobrança excluída com sucesso!"
+																		onDelete={async () => {
+																			await deleteSubscription(row.id)
+																			router.refresh()
+																		}}
+																	/>
+																</div>
+															</td>
+														</tr>
+													)
+												})}
+											</tbody>
+										</table>
+									</div>
+								</AccordionContent>
+							</AccordionItem>
+						))}
+					</Accordion>
 				)}
 			</div>
 

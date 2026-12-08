@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import {
 	buildSubscriptionEmail,
 	chargeMessage,
+	groupByClient,
 	lateAmount,
 	shiftDueDate,
 	subscriptionStatus,
@@ -140,4 +141,34 @@ test('orçamento sugere mensalidades e renovações de gratuidades', () => {
 			endsOn: null,
 		},
 	])
+})
+
+test('agrupa por cliente, com quem precisa de atenção primeiro', () => {
+	const charge = (
+		clientName: string,
+		nextDueOn: string,
+		cycle: 'mensal' | 'anual' = 'mensal',
+		active = true,
+	) => ({ clientName, nextDueOn, cycle, active, amountCents: 1000 })
+
+	const groups = groupByClient(
+		[
+			charge('Ana', '2027-06-01'),
+			charge('Beto', '2027-03-01', 'anual'),
+			charge('beto ', '2026-12-01'),
+			charge('Beto', '2026-01-01', 'mensal', false),
+		],
+		'2026-12-07',
+	)
+
+	assert.deepEqual(
+		groups.map((group) => group.clientName),
+		['beto', 'Ana'],
+	)
+	assert.equal(groups[0].charges.length, 3)
+	assert.equal(groups[0].status, 'atrasada')
+	assert.equal(groups[0].nextDueOn, '2026-12-01')
+	assert.equal(groups[0].monthlyCents, 1000)
+	assert.equal(groups[0].yearlyCents, 1000)
+	assert.equal(groups[1].status, 'em dia')
 })

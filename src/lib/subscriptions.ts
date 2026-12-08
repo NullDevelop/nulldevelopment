@@ -49,6 +49,51 @@ export function subscriptionStatus(
 	return days <= WARNING_DAYS[cycle] ? 'vence em breve' : 'em dia'
 }
 
+const STATUS_ORDER: SubscriptionStatus[] = [
+	'atrasada',
+	'vence em breve',
+	'em dia',
+	'encerrada',
+]
+
+/** Um grupo por cliente: a pior situação e o vencimento mais próximo dela. */
+export function groupByClient<
+	T extends Dated & Pick<Charge, 'clientName' | 'amountCents'>,
+>(charges: T[], today: string) {
+	const byName = new Map<string, (T & { status: SubscriptionStatus })[]>()
+	const sorted = charges
+		.map((charge) => ({
+			...charge,
+			status: subscriptionStatus(charge, today),
+		}))
+		.sort(
+			(a, b) =>
+				STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) ||
+				a.nextDueOn.localeCompare(b.nextDueOn),
+		)
+	for (const charge of sorted) {
+		const key = charge.clientName.trim().toLocaleLowerCase('pt-BR')
+		byName.set(key, [...(byName.get(key) ?? []), charge])
+	}
+
+	// Como as cobranças já vêm ordenadas, a primeira de cada grupo manda.
+	return [...byName].map(([key, list]) => {
+		const total = (cycle: Cycle) =>
+			list
+				.filter((charge) => charge.active && charge.cycle === cycle)
+				.reduce((sum, charge) => sum + charge.amountCents, 0)
+		return {
+			key,
+			clientName: list[0].clientName.trim(),
+			status: list[0].status,
+			nextDueOn: list[0].nextDueOn,
+			monthlyCents: total('mensal'),
+			yearlyCents: total('anual'),
+			charges: list,
+		}
+	})
+}
+
 /** Multa de 2% e juros de 1% ao mês por dia, como no contrato (sem o IPCA). */
 export function lateAmount(amountCents: number, daysLate: number) {
 	if (daysLate <= 0) return amountCents
